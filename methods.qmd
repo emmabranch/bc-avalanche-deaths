@@ -1,0 +1,16 @@
+---
+title: "Methods"
+subtitle: "Data, definitions, models, and caveats"
+---
+
+## Data sources
+
+To be completed once the data request to Avalanche Canada is answered.
+
+## Study design
+
+To be completed.
+
+## Limitations
+
+To be completed. The key limitation is the missing exposure denominator: the number of people in avalanche terrain on a given day is not known.

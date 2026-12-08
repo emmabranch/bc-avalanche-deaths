@@ -1,0 +1,43 @@
+/*-- scss:defaults --*/
+/* Fonts, navbar, headings, links, footer, hero, stat boxes, and buttons come
+   from the shared brand kit (_brand.yml and brand.scss). This file keeps only
+   what is special to this site. */
+
+/*-- scss:rules --*/
+
+/* ---------- Project colours: safety orange and neon yellow, Pop hero style ----------
+   main safety orange #A84000 (links, heading bars, charts; white text 6.2:1, on paper 5.3:1)
+   light neon orange #FF8C1A (on ink, 8.1:1)
+   pop neon yellow #E6FF00 (hero fill and chart fills only; ink text 16.8:1, never text on paper)
+   Hue 23: a flagged exception, 13 degrees from BC wildfire and BC lightstation.
+   The neon yellow hero keeps it distinct (see the brand kit README). */
+:root {
+  --eb-accent: #A84000;
+  --eb-accent-2: #E6FF00;
+  --eb-accent-light: #FF8C1A;
+  --eb-pop: #E6FF00;
+  /* Pop hero style: hero in the pop colour, ink text, main accent words, ink button */
+  --eb-hero-shade: 230, 255, 0;
+  --eb-hero-ink: #111111;
+  --eb-hero-accent: var(--eb-accent);
+  --eb-hero-btn: #111111;
+  --eb-hero-btn-ink: #F3EEE3;
+  --eb-hero-btn-shadow: #111111;
+  --eb-stripe: var(--eb-accent);
+}
+
+/* ---------- Hero: flat neon yellow ----------
+   No background image yet, so the kit's darkening overlay is replaced with
+   flat neon yellow. Revisit if a stripes banner is added later. */
+.hero-full { background-color: #E6FF00; }
+.hero-full::before { background: rgba(var(--eb-hero-shade), 1); }
+
+/* ---------- Stat boxes: orange, neon yellow, ink, neon orange ---------- */
+.stat-box:nth-child(1) { border-top-color: #A84000; }
+.stat-box:nth-child(2) { border-top-color: #E6FF00; }
+.stat-box:nth-child(3) { border-top-color: #111111; }
+.stat-box:nth-child(4) { border-top-color: #FF8C1A; }
+
+/* ---------- Spacing ---------- */
+h3 { margin-top: 1.8rem; }
+html { scroll-padding-top: 70px; }

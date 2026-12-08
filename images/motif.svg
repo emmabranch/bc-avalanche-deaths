@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Danger rated (bc-avalanche-deaths): avalanche shovel crossed with an ice axe.
+     Kept bold and simple so it reads at favicon size: two tools, thick ink
+     outlines, flat flash inks (red, yellow, blue, brown, cream), light dotwork. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+<!-- whole motif scaled to 84% and centred so nothing touches the edge -->
+<g transform="translate(64 64) scale(0.8) translate(-60 -60)">
+
+<!-- Ice axe (drawn upright, then turned so the head sits top left; the cross is opened to 47 degrees each way so the pick tip clears the shovel blade) -->
+<g transform="rotate(-47 60 60)">
+  <!-- shaft: brown wood with a cream highlight -->
+  <path d="M55 20 L65 20 L64 98 L56 98 Z" fill="#8A5A2B" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M58 26 L58 92" stroke="#E9C99A" stroke-width="2" stroke-linecap="round"/>
+  <!-- spike -->
+  <path d="M55 96 L65 96 L60 114 Z" fill="#1F4E9C" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+  <!-- head: adze to the left, curved pick to the right -->
+  <path d="M60 10 L24 11 L20 6 L18 26 L24 21 L60 22 Z" fill="#1F4E9C" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M60 10 C77 10 91 14 99 28 C93 25 80 22 60 22 Z" fill="#1F4E9C" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M27 15 L54 14.5" stroke="#9EC1F0" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- collar where head meets shaft -->
+  <rect x="53" y="7" width="14" height="18" rx="2" fill="#F2B705" stroke="#111111" stroke-width="4"/>
+</g>
+
+<!-- Avalanche shovel (drawn upright, then turned so the blade sits top right) -->
+<g transform="rotate(227 60 60)">
+  <!-- D grip -->
+  <path d="M50 8 L70 8 L70 20 L50 20 Z" fill="none" stroke="#111111" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M50 8 L70 8 L70 20 L50 20 Z" fill="none" stroke="#F2B705" stroke-width="4" stroke-linejoin="round"/>
+  <!-- shaft -->
+  <path d="M55.5 22 L64.5 22 L64.5 84 L55.5 84 Z" fill="#F2B705" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+  <!-- blade: red with a cream highlight and dotwork shading, set out along the handle -->
+  <g transform="translate(0 12)">
+  <path d="M40 70 L80 70 L82 100 C76 112 44 112 38 100 Z" fill="#D7263D" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M46 76 L45 98" stroke="#FFF4DC" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#111111">
+    <circle cx="72" cy="84" r="1.3"/><circle cx="76" cy="90" r="1.3"/><circle cx="72" cy="96" r="1.3"/>
+    <circle cx="76" cy="98" r="1.3"/><circle cx="68" cy="102" r="1.3"/><circle cx="74" cy="104" r="1.3"/>
+  </g>
+</g>
+</g>
+</g>
+</svg>

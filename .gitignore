@@ -1,0 +1,30 @@
+# RStudio
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Data stay local and are never pushed.
+# Avalanche Canada's incident records and forecast archive are not published
+# under an open licence (their Terms of Use require written consent to
+# reproduce material), so this repository holds code, text, and charts only.
+# Raw files (data-raw/), cleaned or derived tables (data/, data-interim/), and
+# saved model objects are kept out of git. To reproduce the analysis, request
+# the data from Avalanche Canada (see README).
+data-raw/
+data-interim/
+data/
+*.rds
+*.csv
+*.json
+*.xlsx
+*.pdf
+
+# Quarto build files
+/.quarto/
+*_files/
+**/*.quarto_ipynb
+
+# System
+.DS_Store
+~$*

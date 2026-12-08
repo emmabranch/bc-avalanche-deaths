@@ -1,0 +1,32 @@
+---
+pagetitle: "Danger rated: avalanche deaths in BC"
+page-layout: article
+toc: false
+---
+
+<!-- Placeholder home page. The stat boxes and key findings are
+     added once the data are in hand. -->
+
+::::: {.hero-full .column-screen}
+
+```{=html}
+<img class="hero-motif" src="images/motif.svg" alt="">
+```
+
+:::: {.hero-inner}
+
+[Personal project by Emma Branch · R · Quarto · rate ratios]{.eyebrow}
+
+# Danger rated: avalanche deaths in BC. [Who dies, and what the forecast said that day.]{.accent}
+
+Fatal avalanche incidents in British Columbia compared with the public avalanche forecast issued for the same day and region.
+
+[How it was built](methods.qmd){.btn .btn-accent} [Code on GitHub](https://github.com/emmabranch/bc-avalanche-deaths){.btn .btn-ghost}
+
+::::
+
+:::::
+
+## About this site
+
+This site is being built. Results will appear here once the data request to Avalanche Canada is answered.
