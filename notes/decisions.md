@@ -1,0 +1,23 @@
+# Decisions log
+
+Decisions about the data and analysis, newest last.
+
+## 2026-12-06: Analysis only
+
+Avalanche Canada's Terms of Use require written consent to reproduce its material, and no open licence is stated. A data request was sent to research@avalanche.ca on 6 December 2026. Until it is answered, raw and cleaned data stay out of Git, and the site shows aggregate results only. No names or identifying details of the people who died are used or shown.
+
+## 2026-12-08: Forecast archive
+
+- Source: `GET /forecasts/en/archive/{timestamp}` on the Avalanche Canada forecast API, requested at noon Pacific time (20:00 UTC) for every day from October to June, 2011/12 to 2022/23.
+- The archive returns each area's latest product even when it is weeks old. Only the rating for the requested day is kept. Area-days are labelled `rated`, `norating` (bulletin issued with no rating), or `none` (no forecast covered that day). Only `rated` area-days enter the denominators.
+- Result: 55,065 area-days (8 November 2011 to 7 May 2023), of which 28,973 are rated.
+
+## 2026-12-08: BC regions
+
+- Kept every Avalanche Canada area inside BC, Glacier National Park, and Banff, Yoho and Kootenay National Parks (partly in Alberta; flagged as a limitation).
+- Dropped Alberta-only areas, Yukon, Long Range Mountains, Little Yoho (inside Banff, Yoho and Kootenay), Whistler Blackcomb (inside Sea to Sky), and North Shore (one rated day).
+- Harmonised renamed areas (for example North Columbia - Monashees & Selkirks to North Columbia). South Coast and South Coast Inland share the region "South Coast"; before 2016/17 they were one area.
+- Avalanche Canada's areas are in the archive only up to 2021/22, so the main analysis covers 2011/12 to 2021/22 (11 seasons). Parks Canada areas continue into 2022/23 but are not used beyond 2021/22, to keep one consistent period.
+- Unit: the forecast area as issued. Models adjust for region and season. Sensitivity analysis: collapse split areas to one region-day using the higher rating.
+- Result: 22,711 rated BC area-days. Alpine ratings, 2011/12 to 2021/22: low 5.7%, moderate 38.6%, considerable 43.6%, high 12.0%, extreme 0.1%.
+- 2019/20 has fewer rated days than other seasons (about 130 per area against about 150), possibly because forecasting ended early in spring 2020 (verify).
