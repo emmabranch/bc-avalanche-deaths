@@ -20,4 +20,4 @@ Avalanche Canada's Terms of Use require written consent to reproduce its materia
 - Avalanche Canada's areas are in the archive only up to 2021/22, so the main analysis covers 2011/12 to 2021/22 (11 seasons). Parks Canada areas continue into 2022/23 but are not used beyond 2021/22, to keep one consistent period.
 - Unit: the forecast area as issued. Models adjust for region and season. Sensitivity analysis: collapse split areas to one region-day using the higher rating.
 - Result: 22,711 rated BC area-days. Alpine ratings, 2011/12 to 2021/22: low 5.7%, moderate 38.6%, considerable 43.6%, high 12.0%, extreme 0.1%.
-- 2019/20 has fewer rated days than other seasons (about 130 per area against about 150), possibly because forecasting ended early in spring 2020 (verify).
+- 2019/20 has fewer rated days than other seasons (about 130 per area against about 150) because Avalanche Canada ended forecasting early for COVID-19: final forecast 28 March 2020, in effect to 30 March (CBC, 2020; avalanche.ca news). The data agree: last rated day 2020-03-30. Incidents after 30 March 2020 have no rating and are excluded from the danger-level analysis.
