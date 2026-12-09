@@ -1,0 +1,319 @@
+---
+title: "Who, what, where, and when"
+subtitle: "The activities, seasons, regions, and slopes involved in fatal avalanches in BC, 2011/12 to 2025/26"
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Inputs: data/incidents.csv and data/forecast_days.csv (from R/03_read_avcan.R;
+# not in Git, because Avalanche Canada's raw files are not redistributed) and
+# results/weekend.csv (from R/04_models.R). Only counts by category are shown or
+# passed to the page's interactive charts, never incident-level records. Small
+# activity groups are combined into "Other activities" so that no chart
+# describes a single incident in detail.
+library(dplyr)
+library(tidyr)
+library(plotly)
+source("R/theme_eb.R")
+source("R/site_helpers.R")
+eb_use("bc-avalanche-deaths")
+
+inc <- readr::read_csv("data/incidents.csv", show_col_types = FALSE)
+wk  <- readr::read_csv("results/weekend.csv", show_col_types = FALSE)
+
+main_acts <- c("Snowmobiling", "Backcountry skiing and snowboarding", "Heli- and cat-skiing")
+inc <- inc |>
+  mutate(act = ifelse(activity_lab %in% main_acts, activity_lab, "Other activities"),
+         act = factor(act, levels = c(main_acts, "Other activities")))
+
+n_inc    <- nrow(inc)
+n_deaths <- sum(inc$fatalities)
+n_seasons <- n_distinct(inc$season)
+act_tab <- inc |> count(act, wt = fatalities, name = "deaths") |>
+  left_join(count(inc, act, name = "incidents"), by = "act") |>
+  mutate(pct = 100 * deaths / sum(deaths))
+pct_act <- function(a) round(act_tab$pct[act_tab$act == a])
+other_list <- inc |> filter(act == "Other activities") |> distinct(activity_lab) |>
+  pull() |> tolower() |> sort()
+other_text <- paste0(paste(head(other_list, -1), collapse = ", "), ", and ", tail(other_list, 1))
+
+# Colours for this page. Charts that are not about the danger rating use the
+# project's main orange, with neon yellow as the highlight, so they cannot be
+# mistaken for danger levels.
+main_col <- eb_accent(1)   # safety orange
+pop_col  <- eb_accent(2)   # neon yellow
+```
+
+Between the 2011/12 and 2025/26 seasons, `r n_inc` fatal avalanche incidents in British Columbia killed `r n_deaths` people. Most incidents involved one death; some involved several. This page looks at what people were doing, when and where the incidents happened, and the avalanches themselves. Only counts are shown, with no details of individual incidents.
+
+## Doing what
+
+Snowmobiling accounts for the largest share of deaths (`r pct_act("Snowmobiling")`%), followed by backcountry skiing and snowboarding (`r pct_act("Backcountry skiing and snowboarding")`%) and heli- and cat-skiing (`r pct_act("Heli- and cat-skiing")`%). Pick an activity to highlight it. Each square is one person who died.
+
+```{r}
+#| label: ojs-activity-data
+#| include: false
+# Aggregate counts only, by activity group
+act_danger <- inc |> filter(rated) |>
+  count(act, danger_alp, name = "incidents") |>
+  complete(act, danger_alp = danger_levels, fill = list(incidents = 0))
+act_summary <- inc |>
+  group_by(act) |>
+  summarise(deaths = sum(fatalities), incidents = n(),
+            rated = sum(rated),
+            cons_high = sum(danger_alp %in% c("considerable", "high"), na.rm = TRUE),
+            weekend = sum(weekend), .groups = "drop") |>
+  mutate(act = as.character(act))
+ojs_define(act_summary = act_summary, total_deaths = n_deaths,
+           main_col = main_col, pop_col = pop_col)
+```
+
+```{ojs}
+//| echo: false
+acts = transpose(act_summary)
+viewof pick = Inputs.radio(["All activities", ...acts.map(d => d.act)],
+  {value: "All activities", label: "Highlight"})
+```
+
+```{ojs}
+//| echo: false
+{
+  // One square per death, grouped by activity in a fixed order
+  const squares = acts.flatMap(d => Array.from({length: d.deaths}, () => d.act))
+  const sel = pick === "All activities" ? null : pick
+  const s = sel ? acts.find(d => d.act === sel)
+                : acts.reduce((a, d) => ({deaths: a.deaths + d.deaths, incidents: a.incidents + d.incidents,
+                    rated: a.rated + d.rated, cons_high: a.cons_high + d.cons_high,
+                    weekend: a.weekend + d.weekend}), {deaths: 0, incidents: 0, rated: 0, cons_high: 0, weekend: 0})
+  const pct = (x, n) => n ? Math.round(100 * x / n) : 0
+  return html`<div class="waffle-wrap">
+    <div class="waffle">${squares.map(a =>
+      html`<span class="waffle-sq" title="${a}" style="background:${!sel || a === sel ? main_col : "transparent"};
+        opacity:${!sel || a === sel ? 1 : 0.35}"></span>`)}</div>
+    <div class="waffle-stats">
+      <div><span class="ws-num">${s.deaths}</span><span class="ws-lab">deaths</span></div>
+      <div><span class="ws-num">${s.incidents}</span><span class="ws-lab">fatal incidents</span></div>
+      <div><span class="ws-num">${pct(s.cons_high, s.rated)}%</span><span class="ws-lab">of rated incidents on considerable or high days</span></div>
+      <div><span class="ws-num">${pct(s.weekend, s.incidents)}%</span><span class="ws-lab">of incidents on a Saturday or Sunday</span></div>
+    </div>
+  </div>`
+}
+```
+
+["Other activities" combines `r other_text`, each with too few incidents to show separately. Data: Avalanche Canada (avalanche.ca). Analysis and chart: Emma Branch, CC BY 4.0.]{.small .text-muted}
+
+### Which danger levels, by activity
+
+```{r}
+#| label: chart-act-danger
+#| fig-height: 3.3
+ad <- act_danger |>
+  group_by(act) |> mutate(pct = 100 * incidents / sum(incidents), n_act = sum(incidents)) |> ungroup() |>
+  mutate(lab = paste0(act, " (", n_act, ")"))
+p <- plot_ly()
+for (lv in danger_levels) {
+  d <- filter(ad, danger_alp == lv)
+  if (sum(d$incidents) == 0) next
+  p <- add_trace(p, data = d, x = ~pct, y = ~lab, type = "bar", orientation = "h",
+                 name = danger_labels[[lv]],
+                 marker = list(color = danger_cols[[lv]], line = list(color = eb_col$ink, width = 1.5)),
+                 text = ~ifelse(pct >= 10, paste0(round(pct), "%"), ""), textposition = "inside",
+                 insidetextanchor = "middle",
+                 textfont = list(color = danger_ink[[lv]], size = 13, family = "Space Mono, monospace"),
+                 customdata = ~incidents,
+                 hovertemplate = paste0(danger_labels[[lv]], ": %{customdata} incidents (%{x:.0f}%)<extra></extra>"))
+}
+p |>
+  layout(barmode = "stack",
+         xaxis = list(title = "", ticksuffix = "%", range = c(0, 100), fixedrange = TRUE),
+         yaxis = list(title = "", autorange = "reversed", fixedrange = TRUE),
+         legend = list(orientation = "h", x = 0, y = 1.18, traceorder = "normal"),
+         margin = list(l = 10, t = 30)) |>
+  config(displayModeBar = FALSE) |>
+  eb_plotly(grid = "none")
+```
+
+[Share of each activity's rated incidents by the alpine danger rating that day (number of rated incidents in brackets). Small groups make these shares uncertain. `r credit_text`]{.small .text-muted}
+
+## When
+
+```{r}
+#| label: when-numbers
+#| include: false
+by_season <- inc |> group_by(season) |>
+  summarise(deaths = sum(fatalities), incidents = n(), .groups = "drop")
+mean_deaths <- mean(by_season$deaths)
+max_s <- by_season |> filter(deaths == max(deaths))
+min_d <- min(by_season$deaths)
+month_order <- c("Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May")
+by_month <- inc |> mutate(month = factor(month, levels = month_order)) |>
+  group_by(month, .drop = FALSE) |> summarise(deaths = sum(fatalities), incidents = n(), .groups = "drop")
+# Poisson regression of incidents per season on season number, for the trend
+trend_fit <- glm(incidents ~ seq_along(season), family = poisson, data = by_season)
+trend_ci  <- exp(c(coef(trend_fit)[2], confint.default(trend_fit)[2, ]))
+febmar <- round(100 * sum(by_month$incidents[by_month$month %in% c("Feb", "Mar")]) / n_inc)
+```
+
+An average of `r sprintf("%.0f", mean_deaths)` people died in avalanches in BC each season, ranging from `r min_d` to `r max(by_season$deaths)` (`r paste(max_s$season, collapse = " and ")`). There was no statistically significant trend in the number of fatal incidents over the 15 seasons (rate ratio `r sprintf("%.2f", trend_ci[1])` per season, 95% confidence interval `r sprintf("%.2f", trend_ci[2])` to `r sprintf("%.2f", trend_ci[3])`, Poisson regression). February and March together account for `r febmar`% of fatal incidents.
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-7}
+```{r}
+#| label: chart-season
+#| fig-height: 3.2
+plot_ly(by_season, x = ~season, y = ~deaths, type = "bar",
+        marker = list(color = main_col, line = list(color = eb_col$ink, width = 1.5)),
+        customdata = ~incidents,
+        hovertemplate = "<b>%{x}</b><br>%{y} deaths in %{customdata} incidents<extra></extra>") |>
+  layout(title = list(text = "Deaths by season", x = 0, font = list(size = 15)),
+         xaxis = list(title = "", tickangle = -45, fixedrange = TRUE, tickfont = list(size = 10)),
+         yaxis = list(title = "", rangemode = "tozero", fixedrange = TRUE),
+         shapes = list(list(type = "line", xref = "paper", x0 = 0, x1 = 1, y0 = mean_deaths, y1 = mean_deaths,
+                            line = list(color = eb_col$ink, dash = "dot", width = 1.5))),
+         annotations = list(list(xref = "paper", x = 1, y = mean_deaths, text = "average", showarrow = FALSE,
+                                 xanchor = "right", yanchor = "bottom",
+                                 font = list(family = "Space Mono, monospace", size = 11, color = eb_col$muted))),
+         margin = list(t = 40)) |>
+  config(displayModeBar = FALSE) |>
+  eb_plotly(grid = "y")
+```
+:::
+::: {.g-col-12 .g-col-md-5}
+```{r}
+#| label: chart-month
+#| fig-height: 3.2
+plot_ly(by_month, x = ~month, y = ~incidents, type = "bar",
+        marker = list(color = ifelse(by_month$month %in% c("Feb", "Mar"), pop_col, main_col),
+                      line = list(color = eb_col$ink, width = 1.5)),
+        customdata = ~deaths,
+        hovertemplate = "<b>%{x}</b><br>%{y} incidents, %{customdata} deaths<extra></extra>") |>
+  layout(title = list(text = "Incidents by month", x = 0, font = list(size = 15)),
+         xaxis = list(title = "", fixedrange = TRUE, categoryorder = "array", categoryarray = month_order),
+         yaxis = list(title = "", rangemode = "tozero", fixedrange = TRUE),
+         margin = list(t = 40)) |>
+  config(displayModeBar = FALSE) |>
+  eb_plotly(grid = "y")
+```
+:::
+:::
+
+[Seasons run from October to May. `r credit_text`]{.small .text-muted}
+
+### Weekends
+
+::: {.weekend-card}
+[`r sprintf("%.1f", wk$rr)`×]{.wk-num}
+[Fatal incidents happened `r sprintf("%.1f", wk$rr)` times as often per forecast-day on Saturdays and Sundays as on weekdays (95% confidence interval `r fmt_ci(wk$lcl, wk$ucl)`). This compares rated forecast-days in the main analysis window (December 1 to April 18), adjusted for danger level and season. More people are likely out on weekends, so this probably reflects how many people are in the mountains rather than more dangerous conditions.]{.wk-text}
+:::
+
+## Where
+
+```{r}
+#| label: where-numbers
+#| include: false
+harmonise_region <- function(x) {
+  k <- tolower(gsub("[^A-Za-z]", "", x))
+  dplyr::case_when(
+    k %in% c("seatosky")                                   ~ "Sea to Sky",
+    k %in% c("kootenayboundary")                           ~ "Kootenay Boundary",
+    k %in% c("lizardrange", "lizardflathead")              ~ "Lizard-Flathead",
+    k %in% c("northcolumbiacariboos", "cariboos")          ~ "Cariboos",
+    k %in% c("northcolumbiamonasheesselkirks", "northcolumbia") ~ "North Columbia",
+    k %in% c("southcoastinland", "southcoast")             ~ "South Coast",
+    TRUE ~ x)
+}
+fixed <- inc |> filter(startsWith(period, "fixed"), !is.na(forecast_region)) |>
+  mutate(region = harmonise_region(forecast_region))
+by_region <- fixed |> group_by(region) |>
+  summarise(deaths = sum(fatalities), incidents = n(), .groups = "drop") |>
+  arrange(desc(incidents), desc(deaths))
+n_fixed_missing <- sum(startsWith(inc$period, "fixed") & is.na(inc$forecast_region))
+top3 <- head(by_region$region, 3)
+```
+
+From 2011/12 to 2021/22, when the forecast regions had fixed boundaries, the most fatal incidents happened in `r top3[1]`, `r top3[2]`, and `r top3[3]`. These are large regions with a lot of backcountry use, so the counts reflect both conditions and how many people go there. Since 2022/23, Avalanche Canada has drawn forecast areas each day, so later incidents cannot be assigned to the same regions and are not shown.
+
+```{r}
+#| label: chart-region
+#| fig-height: 4.6
+br <- by_region |> mutate(region = factor(region, levels = rev(region)))
+plot_ly(br, x = ~incidents, y = ~region, type = "bar", orientation = "h",
+        marker = list(color = main_col, line = list(color = eb_col$ink, width = 1.5)),
+        text = ~incidents, textposition = "outside",
+        textfont = list(family = "Space Mono, monospace", size = 12, color = eb_col$ink),
+        customdata = ~deaths,
+        hovertemplate = "<b>%{y}</b><br>%{x} incidents, %{customdata} deaths<extra></extra>") |>
+  layout(xaxis = list(title = "Fatal incidents, 2011/12 to 2021/22", fixedrange = TRUE,
+                      range = c(0, max(br$incidents) * 1.15)),
+         yaxis = list(title = "", fixedrange = TRUE),
+         margin = list(l = 10)) |>
+  config(displayModeBar = FALSE) |>
+  eb_plotly(grid = "x")
+```
+
+[Forecast regions as named by Avalanche Canada and Parks Canada, with minor name changes combined. `r n_fixed_missing` incidents in this period had no forecast region and are not shown. Counts are not adjusted for region size or use. `r credit_text`]{.small .text-muted}
+
+## The avalanches
+
+```{r}
+#| label: slope-numbers
+#| include: false
+aspects <- c("N", "NE", "E", "SE", "S", "SW", "W", "NW")
+by_aspect <- inc |> filter(start_zone_aspect %in% aspects) |>
+  count(start_zone_aspect, name = "incidents") |>
+  complete(start_zone_aspect = aspects, fill = list(incidents = 0)) |>
+  mutate(start_zone_aspect = factor(start_zone_aspect, levels = aspects)) |> arrange(start_zone_aspect)
+n_aspect <- sum(by_aspect$incidents)
+north_half <- round(100 * sum(by_aspect$incidents[by_aspect$start_zone_aspect %in% c("NW", "N", "NE", "E")]) / n_aspect)
+prob <- inc |> filter(!is.na(problem_type)) |>
+  mutate(problem = recode(problem_type, Persistent_Slab = "Persistent slab", Deep_Persistent_Slab = "Deep persistent slab",
+                          Wind_Slab = "Wind slab", Storm_Slab = "Storm slab", Cornice = "Cornice", Loose_Dry = "Loose dry")) |>
+  count(problem, name = "incidents") |> arrange(incidents)
+n_prob <- sum(prob$incidents)
+pers <- round(100 * sum(prob$incidents[grepl("ersistent", prob$problem)]) / n_prob)
+```
+
+Most fatal avalanches started on slopes facing northwest through east (`r north_half`% of the `r n_aspect` incidents with a recorded aspect), slopes that get less sun and can hold buried weak layers for longer (verify). Where the type of avalanche was recorded, `r pers`% were persistent or deep persistent slabs: avalanches on a buried weak layer that can stay reactive for weeks and are hard to predict.
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-5}
+```{r}
+#| label: chart-aspect
+#| fig-height: 3.6
+plot_ly(by_aspect, r = ~incidents, theta = ~as.character(start_zone_aspect), type = "barpolar",
+        marker = list(color = main_col, line = list(color = eb_col$ink, width = 1.5)),
+        hovertemplate = "<b>%{theta}</b><br>%{r} incidents<extra></extra>") |>
+  layout(title = list(text = "Which way the slope faced", x = 0, font = list(size = 15)),
+         polar = list(bgcolor = eb_col$paper,
+                      angularaxis = list(direction = "clockwise", rotation = 90,
+                                         tickfont = list(family = "Space Mono, monospace", size = 12),
+                                         linecolor = eb_col$ink, gridcolor = eb_col$grid),
+                      radialaxis = list(showticklabels = FALSE, gridcolor = eb_col$grid, linecolor = eb_col$grid)),
+         margin = list(t = 50, b = 20, l = 30, r = 30), showlegend = FALSE) |>
+  config(displayModeBar = FALSE) |>
+  eb_plotly(grid = "none")
+```
+:::
+::: {.g-col-12 .g-col-md-7}
+```{r}
+#| label: chart-problem
+#| fig-height: 3.6
+pr <- prob |> mutate(problem = factor(problem, levels = problem))
+plot_ly(pr, x = ~incidents, y = ~problem, type = "bar", orientation = "h",
+        marker = list(color = ifelse(grepl("ersistent", pr$problem), pop_col, main_col),
+                      line = list(color = eb_col$ink, width = 1.5)),
+        text = ~incidents, textposition = "outside",
+        textfont = list(family = "Space Mono, monospace", size = 12, color = eb_col$ink),
+        hovertemplate = "<b>%{y}</b><br>%{x} incidents<extra></extra>") |>
+  layout(title = list(text = "Type of avalanche", x = 0, font = list(size = 15)),
+         xaxis = list(title = "", fixedrange = TRUE, range = c(0, max(pr$incidents) * 1.15)),
+         yaxis = list(title = "", fixedrange = TRUE),
+         margin = list(t = 50, l = 10)) |>
+  config(displayModeBar = FALSE) |>
+  eb_plotly(grid = "x")
+```
+:::
+:::
+
+[Aspect is the direction the start zone faced. Avalanche type as recorded in the incident report; `r n_inc - n_prob` incidents had no type recorded. Persistent and deep persistent slabs are highlighted. `r credit_text`]{.small .text-muted}

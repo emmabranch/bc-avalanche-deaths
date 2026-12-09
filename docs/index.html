@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c159b56c4777af486cc101795ca01c4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ee54976513601dcd68967d73dd06806d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-c159b56c4777af486cc101795ca01c4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6ee5ca83940505091fe2b3e071f7910d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-cd826a751be13ba3a93038ea45681ba8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6ee5ca83940505091fe2b3e071f7910d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -108,6 +108,14 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Overview</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./danger.html"> 
+<span class="menu-text">Danger rating</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./who.html"> 
+<span class="menu-text">Who, what, where</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./methods.html"> 
 <span class="menu-text">Methods</span></a>
   </li>  
@@ -145,22 +153,51 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<!-- Placeholder home page. The stat boxes and key findings are
-     added once the data are in hand. -->
-<div class="hero-full column-screen">
+<!-- Hero background: one stripe per week, coloured by the average
+     alpine danger rating across BC, made by R/05_banner.R. -->
+<div class="hero-full column-screen" style="background-image: url('figures/banner_stripes.png');">
 <img class="hero-motif" src="images/motif.svg" alt="">
 <div class="hero-inner">
 <p><span class="eyebrow">Personal project by Emma Branch · R · Quarto · rate ratios</span></p>
 <section id="danger-rated-avalanche-deaths-in-bc.-who-dies-and-what-the-forecast-said-that-day." class="level1">
 <h1>Danger rated: avalanche deaths in BC. <span class="accent">Who dies, and what the forecast said that day.</span></h1>
-<p>Fatal avalanche incidents in British Columbia compared with the public avalanche forecast issued for the same day and region.</p>
-<p><a href="./methods.html" class="btn btn-accent">How it was built</a> <a href="https://github.com/emmabranch/bc-avalanche-deaths" class="btn btn-ghost">Code on GitHub</a></p>
+<p>Fatal avalanche incidents in British Columbia over 15 winters, compared with the public avalanche forecast issued for the same day and region.</p>
+<p><a href="./danger.html" class="btn btn-accent">See the danger rating</a> <a href="./methods.html" class="btn btn-ghost">How it was built</a> <a href="https://github.com/emmabranch/bc-avalanche-deaths" class="btn btn-ghost">Code on GitHub</a></p>
 </section>
 </div>
 </div>
+<!-- Stat boxes: calculated from the results files, never typed in by hand. -->
+<div class="stat-row lift">
+<div class="stat-box">
+<p><span class="num">120</span></p>
+<p><span class="lab">people died in 94 fatal avalanche incidents, 2011/12 to 2025/26</span></p>
+</div>
+<div class="stat-box">
+<p><span class="num">59%</span></p>
+<p><span class="lab">of rated incidents happened on considerable days, 41% of forecast-days</span></p>
+</div>
+<div class="stat-box">
+<p><span class="num">5.6×</span></p>
+<p><span class="lab">the rate of fatal incidents per forecast-day at high danger, compared with moderate</span></p>
+</div>
+<div class="stat-box">
+<p><span class="num">41%</span></p>
+<p><span class="lab">of the people who died were snowmobiling</span></p>
+</div>
+</div>
+<section id="key-findings" class="level2">
+<h2 class="anchored" data-anchor-id="key-findings">Key findings</h2>
+<ul>
+<li><strong>Fatal avalanches cluster on considerable and high days.</strong> Compared with moderate, fatal incidents were 4.1 times as frequent per forecast-day at considerable (95% confidence interval 2.1 to 8.0) and 5.6 times as frequent at high (2.6 to 12.0). <a href="./danger.html">Danger rating</a></li>
+<li><strong>The pattern holds up.</strong> Changing the elevation band, activities, months, agencies, or period gives the same picture. <a href="./danger.html#does-it-hold-up">Does it hold up?</a></li>
+<li><strong>The rates are per forecast-day, not per person.</strong> Nobody counts how many people are out each day. If fewer people go out when the danger is high, the risk to each person is higher than these numbers show. <a href="./danger.html#the-missing-denominator-try-it-yourself">Try the what-if sliders</a></li>
+<li><strong>Snowmobilers and backcountry skiers account for most deaths.</strong> Weekends saw 1.8 times as many fatal incidents per forecast-day as weekdays, and February and March are the peak months. <a href="./who.html">Who, what, where</a></li>
+</ul>
+</section>
 <section id="about-this-site" class="level2">
 <h2 class="anchored" data-anchor-id="about-this-site">About this site</h2>
-<p>This site is being built. Results will appear here once the data request to Avalanche Canada is answered.</p>
+<p>Each winter day, Avalanche Canada and Parks Canada rate the avalanche danger for BC’s mountains from low to extreme. This site counts how often fatal avalanches happened at each rating, using Avalanche Canada’s incident records and forecast archive. It shows aggregate counts and rates only, with no details of the people who died.</p>
+<p>It is a statistical description of the past, not safety advice. For conditions today, read the <a href="https://avalanche.ca/forecasts">avalanche forecast</a> before going into the mountains.</p>
 
 
 </section>

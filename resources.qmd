@@ -3,4 +3,87 @@ title: "Resources for journalists"
 subtitle: "Key numbers, plain-language terms, reuse terms, and how to credit"
 ---
 
-To be completed.
+```{r}
+#| label: setup
+#| include: false
+# Key numbers for reporters, calculated from the same files as the rest of the
+# site: data/incidents.csv (from R/03_read_avcan.R; not in Git) and the
+# aggregate results in results/ (from R/04_models.R). Nothing is typed by hand,
+# so the numbers update whenever the pipeline is re-run.
+library(dplyr)
+source("R/site_helpers.R")
+inc   <- readr::read_csv("data/incidents.csv", show_col_types = FALSE)
+rates <- readr::read_csv("results/rates_by_danger.csv", show_col_types = FALSE)
+rr    <- readr::read_csv("results/rate_ratios.csv", show_col_types = FALSE)
+trend <- readr::read_csv("results/trend_tests.csv", show_col_types = FALSE)
+wk    <- readr::read_csv("results/weekend.csv", show_col_types = FALSE)
+
+main  <- rr |> filter(startsWith(analysis, "Main"))
+rr_of <- function(level, col = "rr") main[[col]][main$danger == level]
+rate_of <- function(level, col = "rate_per_1000") rates[[col]][rates$danger_alp == level]
+share <- rates |> mutate(p_days = 100 * forecast_days / sum(forecast_days),
+                         p_inc  = 100 * incidents / sum(incidents))
+p_of  <- function(level, col) round(share[[col]][share$danger_alp == level])
+tr    <- filter(trend, analysis == "Incidents")
+
+by_season <- inc |> group_by(season) |> summarise(deaths = sum(fatalities), .groups = "drop")
+deaths_by_act <- inc |> group_by(activity_lab) |> summarise(d = sum(fatalities), .groups = "drop")
+pct_act <- function(a) round(100 * deaths_by_act$d[deaths_by_act$activity_lab == a] / sum(inc$fatalities))
+febmar <- round(100 * mean(inc$month %in% c("Feb", "Mar")))
+```
+
+Every figure here comes from the analysis on this site, which uses fatal avalanche incident and forecast data compiled by Avalanche Canada for the `r n_distinct(inc$season)` seasons from 2011/12 to 2025/26. Please name the source and the period with any figure, and link to the page it comes from.
+
+## Key numbers
+
+- **`r sum(inc$fatalities)` people died in `r nrow(inc)` fatal avalanche incidents in BC** from 2011/12 to 2025/26, an average of `r sprintf("%.0f", mean(by_season$deaths))` deaths a season (range `r min(by_season$deaths)` to `r max(by_season$deaths)`). See [Who, what, where](who.qmd).
+- **Considerable days account for most fatal incidents.** The alpine danger was rated considerable on `r p_of("considerable", "p_days")`% of forecast-days but `r p_of("considerable", "p_inc")`% of fatal incidents with a rating. High was rated on `r p_of("high", "p_days")`% of days and accounts for `r p_of("high", "p_inc")`% of incidents. See [Danger rating](danger.qmd).
+- **Fatal incidents were `r fmt_rr(rr_of("considerable"))` times as frequent per forecast-day at considerable as at moderate** (95% confidence interval `r fmt_ci(rr_of("considerable", "lcl"), rr_of("considerable", "ucl"))`), **and `r fmt_rr(rr_of("high"))` times as frequent at high** (`r fmt_ci(rr_of("high", "lcl"), rr_of("high", "ucl"))`), adjusted for season.
+- **The rate roughly doubled with each step up the danger scale** (rate ratio `r sprintf("%.1f", tr$rr_per_level)` per level, `r fmt_ci(tr$lcl, tr$ucl)`), from `r sprintf("%.1f", rate_of("moderate"))` fatal incidents per 1,000 forecast-days at moderate to `r sprintf("%.1f", rate_of("high"))` at high.
+- **Snowmobiling accounts for `r pct_act("Snowmobiling")`% of deaths,** backcountry skiing and snowboarding for `r pct_act("Backcountry skiing and snowboarding")`%, and heli- and cat-skiing for `r pct_act("Heli- and cat-skiing")`%.
+- **Weekends saw `r fmt_rr(wk$rr)` times as many fatal incidents per forecast-day as weekdays** (`r fmt_ci(wk$lcl, wk$ucl)`), adjusted for danger level and season.
+- **February and March account for `r febmar`% of fatal incidents.**
+
+## Terms in plain words
+
+Avalanche forecast
+: A daily public bulletin from Avalanche Canada or Parks Canada that rates the avalanche danger for a region and describes the main avalanche problems.
+
+Danger rating
+: A rating of the avalanche danger on a five-level scale: low, moderate, considerable, high, and extreme. Each forecast gives a rating for three elevation bands: alpine, treeline, and below treeline. This site uses the alpine rating unless stated.
+
+Forecast-day
+: One published forecast on one day. The rates on this site are fatal incidents per 1,000 forecast-days.
+
+Fatal incident
+: One avalanche event in which one or more people died. One incident can involve several deaths.
+
+Persistent slab
+: An avalanche that releases on a weak layer buried in the snowpack. Such layers can stay reactive for weeks.
+
+Rate ratio
+: How many times higher one rate is than another. A rate ratio of 4 means a rate four times as high.
+
+Confidence interval
+: The range of values consistent with the data. When a 95% confidence interval for a ratio does not include 1, the difference is statistically significant at the 5% level.
+
+## Things to keep in mind
+
+- **These are not per-person risks.** Nobody counts how many people are in avalanche terrain each day, so the rates are per forecast-day. If fewer people go out on high-danger days, the risk to each person who does is higher than these ratios show. See the [missing denominator](danger.qmd#the-missing-denominator-try-it-yourself).
+- **Considerable accounts for the most deaths partly because it is common.** It was the rating on about `r p_of("considerable", "p_days")`% of forecast-days, and many people still travel in avalanche terrain at that level. Per forecast-day, high danger had the highest rate.
+- **Small numbers.** Fatal incidents are rare, so the confidence intervals are wide. Low and extreme danger estimates are especially uncertain.
+- **A forecast covers a large area.** The rating may not match conditions on the slope where an incident happened.
+- **These results describe the past, not today's conditions.** For current conditions, see the [avalanche forecast](https://avalanche.ca/forecasts).
+- **Please do not identify individuals.** This site uses aggregate data only. It does not describe individual incidents, and figures from it should not be combined with other sources to do so.
+
+## Reusing this material
+
+- **Charts and text from this site:** free to reuse under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit "Emma Branch, [Source to Sea Data](https://sourcetoseadata.ca)" and link to the page.
+- **Underlying data:** these belong to Avalanche Canada and are not covered by this site's licence. They were compiled for this analysis and are used with permission. This site does not offer them for download. Please credit Avalanche Canada as the source, and see their [fatal avalanche incident database](https://incidents.avalanche.ca) and [avalanche forecasts](https://avalanche.ca/forecasts).
+- **Code:** MIT licence, on [GitHub](https://github.com/emmabranch/bc-avalanche-deaths).
+
+**Suggested citation:** Branch, E. (2026). *Danger rated: avalanche deaths and the forecast danger rating in British Columbia, 2011/12 to 2025/26.* [Source to Sea Data](https://sourcetoseadata.ca). https://emmabranch.github.io/bc-avalanche-deaths/
+
+## Questions or specific numbers
+
+If you need a figure that is not shown here, or want to check how something was calculated, email [hello@sourcetoseadata.ca](mailto:hello@sourcetoseadata.ca).

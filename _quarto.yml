@@ -3,6 +3,8 @@ project:
   output-dir: docs
   render:
     - index.qmd
+    - danger.qmd
+    - who.qmd
     - methods.qmd
     - resources.qmd
     - about.qmd
@@ -25,6 +27,10 @@ website:
     left:
       - href: index.qmd
         text: Overview
+      - href: danger.qmd
+        text: Danger rating
+      - href: who.qmd
+        text: Who, what, where
       - href: methods.qmd
         text: Methods
       - href: resources.qmd

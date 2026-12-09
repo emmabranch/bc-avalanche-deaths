@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c159b56c4777af486cc101795ca01c4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ee54976513601dcd68967d73dd06806d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-c159b56c4777af486cc101795ca01c4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6ee5ca83940505091fe2b3e071f7910d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-cd826a751be13ba3a93038ea45681ba8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6ee5ca83940505091fe2b3e071f7910d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -108,6 +108,14 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Overview</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./danger.html"> 
+<span class="menu-text">Danger rating</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./who.html"> 
+<span class="menu-text">Who, what, where</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./methods.html"> 
 <span class="menu-text">Methods</span></a>
   </li>  
@@ -145,6 +153,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">About</h1>
+<p class="subtitle lead">Why this project, and who made it</p>
 </div>
 
 
@@ -161,9 +170,28 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>To be completed.</p>
+<section id="why-avalanche-deaths" class="level2">
+<h2 class="anchored" data-anchor-id="why-avalanche-deaths">Why avalanche deaths?</h2>
+<p>Each winter, avalanche deaths in British Columbia make the news one incident at a time. Avalanche Canada already publishes the incident records and the daily forecasts. This project puts 15 seasons of both together and asks the questions an epidemiologist would ask of any set of fatal events:</p>
+<ul>
+<li><strong>How do fatal incidents line up with the forecast danger rating,</strong> as rates and rate ratios with confidence intervals? (<a href="./danger.html">Danger rating</a>)</li>
+<li><strong>Who was involved, doing what, and when and where?</strong> (<a href="./who.html">Who, what, where</a>)</li>
+<li><strong>What can and cannot be concluded</strong> without knowing how many people were out each day? (<a href="./methods.html">Methods</a>)</li>
+</ul>
+</section>
+<section id="the-missing-denominator" class="level2">
+<h2 class="anchored" data-anchor-id="the-missing-denominator">The missing denominator</h2>
+<p>In epidemiology, a rate needs a denominator: the number of people at risk. For avalanches, that number is not counted. This site uses forecast-days instead, which says how often fatal incidents happened on days of each rating, but not the risk to a person on a given day. The <a href="./danger.html#the-missing-denominator-try-it-yourself">Danger rating</a> page lets you try out different assumptions about who stays home, and see how much they change the answer.</p>
+</section>
+<section id="about-the-author" class="level2">
+<h2 class="anchored" data-anchor-id="about-the-author">About the author</h2>
+<p>Emma Branch is an epidemiologist and PhD candidate in Population and Public Health at the University of British Columbia. This is a personal project. More projects: <a href="https://emmabranch.github.io/">emmabranch.github.io</a>.</p>
+<p>Thank you to Avalanche Canada for compiling the data and for permission to use them. This site is not affiliated with or endorsed by Avalanche Canada. The data are theirs; the charts, models, and interpretation are mine.</p>
+<p>The people counted on this site were someone’s family, friends, and colleagues. No names or details of individual incidents are used or shown.</p>
+<p>This project was made on the territories of the Coast Salish peoples, including the kʷikʷəƛ̓əm (Kwikwetlem) First Nation.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <!-- Shared portfolio footer. Master copy: /Users/ecox/projects/_brand-kit/footer.html -->

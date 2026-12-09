@@ -1,5 +1,26 @@
 ---
 title: "About"
+subtitle: "Why this project, and who made it"
 ---
 
-To be completed.
+## Why avalanche deaths?
+
+Each winter, avalanche deaths in British Columbia make the news one incident at a time. Avalanche Canada already publishes the incident records and the daily forecasts. This project puts 15 seasons of both together and asks the questions an epidemiologist would ask of any set of fatal events:
+
+- **How do fatal incidents line up with the forecast danger rating,** as rates and rate ratios with confidence intervals? ([Danger rating](danger.qmd))
+- **Who was involved, doing what, and when and where?** ([Who, what, where](who.qmd))
+- **What can and cannot be concluded** without knowing how many people were out each day? ([Methods](methods.qmd))
+
+## The missing denominator
+
+In epidemiology, a rate needs a denominator: the number of people at risk. For avalanches, that number is not counted. This site uses forecast-days instead, which says how often fatal incidents happened on days of each rating, but not the risk to a person on a given day. The [Danger rating](danger.qmd#the-missing-denominator-try-it-yourself) page lets you try out different assumptions about who stays home, and see how much they change the answer.
+
+## About the author
+
+Emma Branch is an epidemiologist and PhD candidate in Population and Public Health at the University of British Columbia. This is a personal project. More projects: [emmabranch.github.io](https://emmabranch.github.io/).
+
+Thank you to Avalanche Canada for compiling the data and for permission to use them. This site is not affiliated with or endorsed by Avalanche Canada. The data are theirs; the charts, models, and interpretation are mine.
+
+The people counted on this site were someone's family, friends, and colleagues. No names or details of individual incidents are used or shown.
+
+This project was made on the territories of the Coast Salish peoples, including the kʷikʷəƛ̓əm (Kwikwetlem) First Nation.

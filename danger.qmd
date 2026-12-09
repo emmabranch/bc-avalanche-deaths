@@ -1,0 +1,236 @@
+---
+title: "The danger rating"
+subtitle: "How often fatal avalanches happened at each level of the public forecast, 2011/12 to 2025/26"
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Inputs: results/*.csv (aggregate model results from R/04_models.R) and
+# data/incidents.csv and data/forecast_days.csv (from R/03_read_avcan.R; not in
+# Git, because Avalanche Canada's raw files are not redistributed). Every number
+# on this page is calculated from them.
+library(dplyr)
+library(tidyr)
+library(plotly)
+source("R/theme_eb.R")
+source("R/site_helpers.R")
+eb_use("bc-avalanche-deaths")
+
+rates    <- readr::read_csv("results/rates_by_danger.csv", show_col_types = FALSE)
+rr       <- readr::read_csv("results/rate_ratios.csv", show_col_types = FALSE)
+trend    <- readr::read_csv("results/trend_tests.csv", show_col_types = FALSE)
+exposure <- readr::read_csv("results/exposure_scenarios.csv", show_col_types = FALSE)
+
+main <- rr |> filter(startsWith(analysis, "Main"))
+get_rr <- function(level, col = "rr") main[[col]][main$danger == level]
+tr <- trend |> filter(analysis == "Incidents")
+
+share <- rates |>
+  mutate(danger = factor(danger_alp, levels = danger_levels),
+         p_days = 100 * forecast_days / sum(forecast_days),
+         p_inc  = 100 * incidents / sum(incidents))
+p_of <- function(level, col) round(share[[col]][share$danger == level])
+n_inc   <- sum(rates$incidents)
+n_days  <- sum(rates$forecast_days)
+```
+
+Every winter day, Avalanche Canada and Parks Canada publish an avalanche forecast for each part of BC's mountains. It rates the danger from **low** to **extreme** for the alpine, treeline, and below-treeline elevation bands. This page compares the `r n_inc` fatal avalanche incidents that had a rating with the `r fmt_n(n_days)` forecast-days in the same seasons, using the alpine rating that people would have read before setting out.
+
+::: {.danger-chips}
+[Low]{.chip .chip-low} [Moderate]{.chip .chip-moderate} [Considerable]{.chip .chip-considerable} [High]{.chip .chip-high} [Extreme]{.chip .chip-extreme}
+:::
+
+## Considerable days carry most of the deaths
+
+Considerable was the alpine rating on `r p_of("considerable", "p_days")`% of forecast-days, but `r p_of("considerable", "p_inc")`% of fatal incidents happened on those days. High danger was forecast on `r p_of("high", "p_days")`% of days and accounts for `r p_of("high", "p_inc")`% of incidents.
+
+```{r}
+#| label: chart-share
+#| fig-height: 2.71
+# Two stacked 100% bars: how forecast-days and fatal incidents are split across
+# danger levels. Hover for counts.
+long <- share |>
+  filter(danger != "extreme" | forecast_days > 0) |>
+  transmute(danger, `Forecast-days` = p_days, `Fatal incidents` = p_inc,
+            n_days = forecast_days, n_inc = incidents) |>
+  pivot_longer(c(`Forecast-days`, `Fatal incidents`), names_to = "what", values_to = "pct") |>
+  mutate(n = ifelse(what == "Forecast-days", n_days, n_inc),
+         what = factor(what, levels = c("Fatal incidents", "Forecast-days")))
+
+p <- plot_ly()
+for (lv in danger_levels) {
+  d <- filter(long, danger == lv)
+  p <- add_trace(p, data = d, x = ~pct, y = ~what, type = "bar", orientation = "h",
+                 name = danger_labels[[lv]],
+                 marker = list(color = danger_cols[[lv]], line = list(color = eb_col$ink, width = 1.5)),
+                 text = ~ifelse(pct >= 6, paste0(round(pct), "%"), ""), textposition = "inside",
+                 insidetextanchor = "middle",
+                 textfont = list(color = danger_ink[[lv]], size = 14, family = "Space Mono, monospace"),
+                 customdata = ~n,
+                 hovertemplate = paste0(danger_labels[[lv]], ": %{x:.1f}% (%{customdata:,})<extra>%{y}</extra>"))
+}
+p |>
+  layout(barmode = "stack",
+         xaxis = list(title = "", ticksuffix = "%", range = c(0, 100), fixedrange = TRUE),
+         yaxis = list(title = "", fixedrange = TRUE),
+         legend = list(orientation = "h", x = 0, y = 1.25, traceorder = "normal"),
+         margin = list(l = 120, t = 40)) |>
+  config(displayModeBar = FALSE) |>
+  eb_plotly(grid = "none")
+```
+
+[`r credit_text`]{.small .text-muted}
+
+## Rates by danger level
+
+The rate of fatal incidents rose from `r sprintf("%.1f", rates$rate_per_1000[rates$danger_alp == "moderate"])` per 1,000 forecast-days at moderate to `r sprintf("%.1f", rates$rate_per_1000[rates$danger_alp == "considerable"])` at considerable and `r sprintf("%.1f", rates$rate_per_1000[rates$danger_alp == "high"])` at high. Low danger days had a rate of `r sprintf("%.1f", rates$rate_per_1000[rates$danger_alp == "low"])`, from only `r rates$incidents[rates$danger_alp == "low"]` incidents, so that estimate is very uncertain. Extreme danger was forecast on `r rates$forecast_days[rates$danger_alp == "extreme"]` forecast-days, with no fatal incidents.
+
+```{r}
+#| label: chart-rates
+#| fig-height: 3.96
+r2 <- rates |> filter(danger_alp != "extreme") |>
+  mutate(danger = factor(danger_alp, levels = danger_levels), lab = danger_labels[danger_alp])
+plot_ly(r2, x = ~lab, y = ~rate_per_1000, type = "bar",
+        marker = list(color = unname(danger_cols[as.character(r2$danger)]),
+                      line = list(color = eb_col$ink, width = 1.5)),
+        error_y = list(type = "data", symmetric = FALSE, array = ~ucl - rate_per_1000,
+                       arrayminus = ~rate_per_1000 - lcl, color = eb_col$ink, thickness = 1.6, width = 8),
+        customdata = ~cbind(incidents, forecast_days, lcl, ucl),
+        hovertemplate = paste0("<b>%{x}</b><br>%{y:.2f} per 1,000 forecast-days",
+                               "<br>95% CI %{customdata[2]:.2f} to %{customdata[3]:.2f}",
+                               "<br>%{customdata[0]} incidents in %{customdata[1]:,} forecast-days<extra></extra>")) |>
+  layout(xaxis = list(title = "", categoryorder = "array", categoryarray = unname(danger_labels[1:4]), fixedrange = TRUE),
+         yaxis = list(title = "Fatal incidents per 1,000 forecast-days", rangemode = "tozero", fixedrange = TRUE)) |>
+  config(displayModeBar = FALSE) |>
+  eb_plotly(grid = "y")
+```
+
+[Bars show crude rates; lines show exact Poisson 95% confidence intervals. `r credit_text`]{.small .text-muted}
+
+## Rate ratios
+
+Compared with moderate days, and adjusting for differences between seasons, fatal incidents were `r fmt_rr(get_rr("considerable"))` times as frequent per forecast-day at considerable (95% confidence interval `r fmt_ci(get_rr("considerable", "lcl"), get_rr("considerable", "ucl"))`) and `r fmt_rr(get_rr("high"))` times as frequent at high (`r fmt_ci(get_rr("high", "lcl"), get_rr("high", "ucl"))`). The rate at low was not statistically different from moderate (`r fmt_rr(get_rr("low"))`, `r fmt_ci(get_rr("low", "lcl"), get_rr("low", "ucl"))`). Across low, moderate, considerable, and high, the rate rose by a factor of `r sprintf("%.1f", tr$rr_per_level)` with each step up the scale (`r fmt_ci(tr$lcl, tr$ucl)`; test for trend p < 0.001).
+
+```{r}
+#| label: chart-forest
+#| fig-height: 3.44
+# Moderate is the reference level, so it has no interval: its rate ratio is 1
+# by definition. It is drawn as an open marker on the dotted line, labelled.
+f <- main |> select(danger, rr, lcl, ucl, events) |>
+  mutate(lab = danger_labels[danger])
+ref_events <- rates$incidents[rates$danger_alp == "moderate"]
+plot_ly(f, x = ~rr, y = ~lab, type = "scatter", mode = "markers",
+        marker = list(size = 18, symbol = "diamond", color = unname(danger_cols[f$danger]),
+                      line = list(color = eb_col$ink, width = 2)),
+        error_x = list(type = "data", symmetric = FALSE, array = ~ucl - rr, arrayminus = ~rr - lcl,
+                       color = eb_col$ink, thickness = 2, width = 6),
+        customdata = ~cbind(lcl, ucl, events),
+        hovertemplate = "<b>%{y}</b><br>Rate ratio %{x:.2f}<br>95% CI %{customdata[0]:.2f} to %{customdata[1]:.2f}<br>%{customdata[2]} incidents<extra></extra>") |>
+  add_trace(x = 1, y = "Moderate", type = "scatter", mode = "markers+text", inherit = FALSE,
+            marker = list(size = 16, symbol = "diamond-open", color = eb_col$ink, line = list(width = 2.5)),
+            text = "  reference level (1.0)", textposition = "middle right",
+            textfont = list(family = "Space Mono, monospace", size = 12, color = eb_col$muted),
+            hovertemplate = paste0("<b>Moderate</b><br>Reference level: rate ratio 1 by definition<br>", ref_events, " incidents<extra></extra>")) |>
+  layout(showlegend = FALSE,
+         xaxis = list(title = "Rate ratio compared with moderate (log scale)", type = "log",
+                      tickvals = c(0.5, 1, 2, 4, 8, 16), ticktext = c("0.5", "1", "2", "4", "8", "16"),
+                      range = log10(c(0.4, 20)), fixedrange = TRUE),
+         yaxis = list(title = "", categoryorder = "array", categoryarray = rev(unname(danger_labels[1:4])), fixedrange = TRUE),
+         shapes = list(list(type = "line", x0 = 1, x1 = 1, xref = "x", y0 = 0, y1 = 1, yref = "paper",
+                            line = list(color = eb_col$ink, dash = "dot", width = 1.5))),
+         margin = list(l = 110)) |>
+  config(displayModeBar = FALSE) |>
+  eb_plotly(grid = "x")
+```
+
+[Poisson regression of fatal incidents on alpine danger level, with forecast-days as the offset, adjusted for season. Diamonds are rate ratios and lines are 95% confidence intervals. Moderate is the comparison level, so its rate ratio is 1 by definition and has no interval. `r credit_text`]{.small .text-muted}
+
+## Does it hold up?
+
+The pattern is the same whichever way the analysis is cut. Each row below changes one choice: the elevation band, the activities included, the months, the forecasting agencies, or the period. Considerable and high stay well above moderate in every version.
+
+```{r}
+#| label: chart-sensitivity
+#| fig-height: 5.83
+s <- rr |> filter(danger %in% c("considerable", "high")) |>
+  mutate(analysis = sub("^Main: ", "Main analysis: ", analysis))
+order <- unique(s$analysis)
+p <- plot_ly()
+for (lv in c("considerable", "high")) {
+  d <- filter(s, danger == lv)
+  p <- add_trace(p, data = d, x = ~rr, y = ~analysis, type = "scatter", mode = "markers",
+                 name = danger_labels[[lv]],
+                 marker = list(size = 12, color = danger_cols[[lv]], line = list(color = eb_col$ink, width = 1.5),
+                               symbol = ifelse(lv == "high", "square", "circle")),
+                 error_x = list(type = "data", symmetric = FALSE, array = ~ucl - rr, arrayminus = ~rr - lcl,
+                                color = danger_cols[[lv]], thickness = 2, width = 0),
+                 customdata = ~cbind(lcl, ucl, events),
+                 hovertemplate = paste0("<b>", danger_labels[[lv]], "</b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra></extra>"))
+}
+p |>
+  layout(xaxis = list(title = "Rate ratio compared with moderate (log scale)", type = "log",
+                      tickvals = c(1, 2, 4, 8, 16, 32), ticktext = c("1", "2", "4", "8", "16", "32"),
+                      range = log10(c(0.8, 40)), fixedrange = TRUE),
+         yaxis = list(title = "", categoryorder = "array", categoryarray = rev(order), fixedrange = TRUE,
+                      tickfont = list(size = 11)),
+         shapes = list(list(type = "line", x0 = 1, x1 = 1, xref = "x", y0 = 0, y1 = 1, yref = "paper",
+                            line = list(color = eb_col$ink, dash = "dot", width = 1.5))),
+         legend = list(orientation = "h", x = 0, y = 1.08),
+         margin = list(l = 20)) |>
+  config(displayModeBar = FALSE) |>
+  eb_plotly(grid = "x")
+```
+
+[Each row is a separate model; details on the [Methods](methods.qmd) page. The last two rows split the study period where Avalanche Canada changed from fixed forecast regions to areas drawn each day. `r credit_text`]{.small .text-muted}
+
+## The missing denominator: try it yourself
+
+These rates are per forecast-day, not per person, because nobody counts how many people are in avalanche terrain each day. Many people stay home or choose simpler terrain when the danger is high. If fewer people are out on high days, each person who does go out faces a higher risk than the forecast-day rate ratio suggests.
+
+Move the sliders to set how many fewer people you think are out on considerable and high days than on moderate days. The rate ratios update to show the risk **per person** under that assumption. These are what-if numbers, not data.
+
+```{r}
+#| label: ojs-data
+#| include: false
+ojs_define(main_rr = main |> select(danger, rr, lcl, ucl))
+```
+
+```{ojs}
+//| echo: false
+viewof fewerCons = Inputs.range([0, 80], {value: 0, step: 5, label: "Fewer people on considerable days (%)"})
+viewof fewerHigh = Inputs.range([0, 80], {value: 0, step: 5, label: "Fewer people on high days (%)"})
+```
+
+```{ojs}
+//| echo: false
+rows = transpose(main_rr)
+adj = (level, fewer) => {
+  const r = rows.find(d => d.danger === level)
+  const w = 1 - fewer / 100
+  return {rr: r.rr / w, lcl: r.lcl / w, ucl: r.ucl / w}
+}
+cons = adj("considerable", fewerCons)
+high = adj("high", fewerHigh)
+html`<div class="scenario-cards">
+  <div class="scenario-card scenario-considerable">
+    <div class="scenario-label">Considerable vs moderate, per person</div>
+    <div class="scenario-num">${cons.rr.toFixed(1)}×</div>
+    <div class="scenario-ci">95% CI ${cons.lcl.toFixed(1)} to ${cons.ucl.toFixed(1)}</div>
+  </div>
+  <div class="scenario-card scenario-high">
+    <div class="scenario-label">High vs moderate, per person</div>
+    <div class="scenario-num">${high.rr.toFixed(1)}×</div>
+    <div class="scenario-ci">95% CI ${high.lcl.toFixed(1)} to ${high.ucl.toFixed(1)}</div>
+  </div>
+</div>`
+```
+
+[With both sliders at 0, the numbers match the forecast-day rate ratios above. With 50% fewer people on high days, the per-person rate ratio for high doubles. The interval widths assume the exposure pattern is known exactly, which it is not.]{.small .text-muted}
+
+## What this does and does not show
+
+- **It shows** that fatal avalanches in BC have been concentrated on days rated considerable and high, far beyond those levels' share of the winter.
+- **It does not show** the risk to any one person on any one day. That depends on the terrain, the group, their decisions, and how many people are out, none of which is in these data.
+- **Considerable** is the level where many people still travel in avalanche terrain, which is one reason it accounts for the largest number of deaths.
+- More on the data and models on the [Methods](methods.qmd) page.

@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c159b56c4777af486cc101795ca01c4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ee54976513601dcd68967d73dd06806d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-c159b56c4777af486cc101795ca01c4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6ee5ca83940505091fe2b3e071f7910d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-cd826a751be13ba3a93038ea45681ba8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6ee5ca83940505091fe2b3e071f7910d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -108,6 +108,14 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Overview</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./danger.html"> 
+<span class="menu-text">Danger rating</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./who.html"> 
+<span class="menu-text">Who, what, where</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./methods.html"> 
 <span class="menu-text">Methods</span></a>
   </li>  
@@ -162,9 +170,78 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>To be completed.</p>
+<p>Every figure here comes from the analysis on this site, which uses fatal avalanche incident and forecast data compiled by Avalanche Canada for the 15 seasons from 2011/12 to 2025/26. Please name the source and the period with any figure, and link to the page it comes from.</p>
+<section id="key-numbers" class="level2">
+<h2 class="anchored" data-anchor-id="key-numbers">Key numbers</h2>
+<ul>
+<li><strong>120 people died in 94 fatal avalanche incidents in BC</strong> from 2011/12 to 2025/26, an average of 8 deaths a season (range 5 to 14). See <a href="./who.html">Who, what, where</a>.</li>
+<li><strong>Considerable days account for most fatal incidents.</strong> The alpine danger was rated considerable on 41% of forecast-days but 59% of fatal incidents with a rating. High was rated on 11% of days and accounts for 22% of incidents. See <a href="./danger.html">Danger rating</a>.</li>
+<li><strong>Fatal incidents were 4.1 times as frequent per forecast-day at considerable as at moderate</strong> (95% confidence interval 2.1 to 8.0), <strong>and 5.6 times as frequent at high</strong> (2.6 to 12.0), adjusted for season.</li>
+<li><strong>The rate roughly doubled with each step up the danger scale</strong> (rate ratio 2.0 per level, 1.5 to 2.6), from 0.8 fatal incidents per 1,000 forecast-days at moderate to 5.1 at high.</li>
+<li><strong>Snowmobiling accounts for 41% of deaths,</strong> backcountry skiing and snowboarding for 28%, and heli- and cat-skiing for 18%.</li>
+<li><strong>Weekends saw 1.8 times as many fatal incidents per forecast-day as weekdays</strong> (1.2 to 2.9), adjusted for danger level and season.</li>
+<li><strong>February and March account for 62% of fatal incidents.</strong></li>
+</ul>
+</section>
+<section id="terms-in-plain-words" class="level2">
+<h2 class="anchored" data-anchor-id="terms-in-plain-words">Terms in plain words</h2>
+<dl>
+<dt>Avalanche forecast</dt>
+<dd>
+A daily public bulletin from Avalanche Canada or Parks Canada that rates the avalanche danger for a region and describes the main avalanche problems.
+</dd>
+<dt>Danger rating</dt>
+<dd>
+A rating of the avalanche danger on a five-level scale: low, moderate, considerable, high, and extreme. Each forecast gives a rating for three elevation bands: alpine, treeline, and below treeline. This site uses the alpine rating unless stated.
+</dd>
+<dt>Forecast-day</dt>
+<dd>
+One published forecast on one day. The rates on this site are fatal incidents per 1,000 forecast-days.
+</dd>
+<dt>Fatal incident</dt>
+<dd>
+One avalanche event in which one or more people died. One incident can involve several deaths.
+</dd>
+<dt>Persistent slab</dt>
+<dd>
+An avalanche that releases on a weak layer buried in the snowpack. Such layers can stay reactive for weeks.
+</dd>
+<dt>Rate ratio</dt>
+<dd>
+How many times higher one rate is than another. A rate ratio of 4 means a rate four times as high.
+</dd>
+<dt>Confidence interval</dt>
+<dd>
+The range of values consistent with the data. When a 95% confidence interval for a ratio does not include 1, the difference is statistically significant at the 5% level.
+</dd>
+</dl>
+</section>
+<section id="things-to-keep-in-mind" class="level2">
+<h2 class="anchored" data-anchor-id="things-to-keep-in-mind">Things to keep in mind</h2>
+<ul>
+<li><strong>These are not per-person risks.</strong> Nobody counts how many people are in avalanche terrain each day, so the rates are per forecast-day. If fewer people go out on high-danger days, the risk to each person who does is higher than these ratios show. See the <a href="./danger.html#the-missing-denominator-try-it-yourself">missing denominator</a>.</li>
+<li><strong>Considerable accounts for the most deaths partly because it is common.</strong> It was the rating on about 41% of forecast-days, and many people still travel in avalanche terrain at that level. Per forecast-day, high danger had the highest rate.</li>
+<li><strong>Small numbers.</strong> Fatal incidents are rare, so the confidence intervals are wide. Low and extreme danger estimates are especially uncertain.</li>
+<li><strong>A forecast covers a large area.</strong> The rating may not match conditions on the slope where an incident happened.</li>
+<li><strong>These results describe the past, not today’s conditions.</strong> For current conditions, see the <a href="https://avalanche.ca/forecasts">avalanche forecast</a>.</li>
+<li><strong>Please do not identify individuals.</strong> This site uses aggregate data only. It does not describe individual incidents, and figures from it should not be combined with other sources to do so.</li>
+</ul>
+</section>
+<section id="reusing-this-material" class="level2">
+<h2 class="anchored" data-anchor-id="reusing-this-material">Reusing this material</h2>
+<ul>
+<li><strong>Charts and text from this site:</strong> free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Please credit “Emma Branch, <a href="https://sourcetoseadata.ca">Source to Sea Data</a>” and link to the page.</li>
+<li><strong>Underlying data:</strong> these belong to Avalanche Canada and are not covered by this site’s licence. They were compiled for this analysis and are used with permission. This site does not offer them for download. Please credit Avalanche Canada as the source, and see their <a href="https://incidents.avalanche.ca">fatal avalanche incident database</a> and <a href="https://avalanche.ca/forecasts">avalanche forecasts</a>.</li>
+<li><strong>Code:</strong> MIT licence, on <a href="https://github.com/emmabranch/bc-avalanche-deaths">GitHub</a>.</li>
+</ul>
+<p><strong>Suggested citation:</strong> Branch, E. (2026). <em>Danger rated: avalanche deaths and the forecast danger rating in British Columbia, 2011/12 to 2025/26.</em> <a href="https://sourcetoseadata.ca">Source to Sea Data</a>. https://emmabranch.github.io/bc-avalanche-deaths/</p>
+</section>
+<section id="questions-or-specific-numbers" class="level2">
+<h2 class="anchored" data-anchor-id="questions-or-specific-numbers">Questions or specific numbers</h2>
+<p>If you need a figure that is not shown here, or want to check how something was calculated, email <a href="mailto:hello@sourcetoseadata.ca">hello@sourcetoseadata.ca</a>.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <!-- Shared portfolio footer. Master copy: /Users/ecox/projects/_brand-kit/footer.html -->

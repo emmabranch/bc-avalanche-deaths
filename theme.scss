@@ -26,18 +26,74 @@
   --eb-stripe: var(--eb-accent);
 }
 
-/* ---------- Hero: flat neon yellow ----------
-   No background image yet, so the kit's darkening overlay is replaced with
-   flat neon yellow. Revisit if a stripes banner is added later. */
+/* ---------- Hero stripes ----------
+   One stripe per week (figures/banner_stripes.png, made by
+   R/05_banner.R), coloured by the average alpine danger rating across BC.
+   A neon yellow overlay stays strong behind the ink text on the left and fades
+   out to the right so the stripes show at full colour. Pages without a
+   background image fall back to flat neon yellow. */
 .hero-full { background-color: #E6FF00; }
-.hero-full::before { background: rgba(var(--eb-hero-shade), 1); }
+.hero-full::before {
+  background:
+    linear-gradient(100deg, rgba(var(--eb-hero-shade), 0.97) 0%, rgba(var(--eb-hero-shade), 0.9) 40%,
+                    rgba(var(--eb-hero-shade), 0.35) 64%, rgba(var(--eb-hero-shade), 0) 86%);
+}
+/* On narrow screens the text spans the full width, so keep the overlay strong */
+@media (max-width: 900px) {
+  .hero-full::before {
+    background: linear-gradient(100deg, rgba(var(--eb-hero-shade), 0.95) 0%, rgba(var(--eb-hero-shade), 0.88) 100%);
+  }
+}
 
-/* ---------- Stat boxes: orange, neon yellow, ink, neon orange ---------- */
+/* ---------- Stat boxes: orange, ink, neon orange, dark brown ---------- */
 .stat-box:nth-child(1) { border-top-color: #A84000; }
-.stat-box:nth-child(2) { border-top-color: #E6FF00; }
-.stat-box:nth-child(3) { border-top-color: #111111; }
-.stat-box:nth-child(4) { border-top-color: #FF8C1A; }
+.stat-box:nth-child(2) { border-top-color: #111111; }
+.stat-box:nth-child(3) { border-top-color: #FF8C1A; }
+.stat-box:nth-child(4) { border-top-color: #4A1C00; }
+/* No neon yellow on the stat boxes: it disappears against the neon hero.
+   Extra room between the boxes and the first heading below them. */
+.stat-row.lift { margin-bottom: 2.75rem; }
 
 /* ---------- Spacing ---------- */
 h3 { margin-top: 1.8rem; }
 html { scroll-padding-top: 70px; }
+
+/* ---------- Danger-level chips (legend above the charts) ----------
+   Same colours as the charts (R/site_helpers.R), each with an ink outline. */
+.danger-chips p { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0 1.4rem; }
+.chip {
+  display: inline-block; padding: 0.2rem 0.75rem; border: 2px solid #111111;
+  font-family: "Space Mono", ui-monospace, monospace; font-size: 0.85rem; font-weight: 700;
+  box-shadow: 3px 3px 0 #111111;
+}
+.chip-low          { background: #E6FF00; color: #111111; }
+.chip-moderate     { background: #FF8C1A; color: #111111; }
+.chip-considerable { background: #A84000; color: #FFFFFF; }
+.chip-high         { background: #4A1C00; color: #FFFFFF; }
+.chip-extreme      { background: #111111; color: #FFFFFF; }
+
+/* ---------- Exposure what-if cards (danger page) ---------- */
+.scenario-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.scenario-card { border: 3px solid #111111; box-shadow: 5px 5px 0 #111111; padding: 1rem 1.2rem; }
+.scenario-considerable { background: #A84000; color: #FFFFFF; }
+.scenario-high { background: #4A1C00; color: #FFFFFF; }
+.scenario-label { font-family: "Space Mono", ui-monospace, monospace; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.scenario-num { font-size: 3rem; font-weight: 800; line-height: 1.1; color: #E6FF00; }
+.scenario-ci { font-family: "Space Mono", ui-monospace, monospace; font-size: 0.85rem; }
+
+/* ---------- Activity waffle (who page): one square per death ---------- */
+.waffle-wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; align-items: start; margin: 0.8rem 0 0.4rem; }
+@media (max-width: 700px) { .waffle-wrap { grid-template-columns: 1fr; } }
+.waffle { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; }
+.waffle-sq { aspect-ratio: 1; border: 2px solid #111111; transition: background 0.25s, opacity 0.25s; }
+.waffle-stats { display: grid; gap: 0.7rem; }
+.waffle-stats > div { border: 2px solid #111111; box-shadow: 4px 4px 0 #111111; background: #FFFFFF; padding: 0.5rem 0.8rem; }
+.ws-num { display: block; font-size: 1.9rem; font-weight: 800; line-height: 1.1; color: #A84000; }
+.ws-lab { font-family: "Space Mono", ui-monospace, monospace; font-size: 0.78rem; }
+
+/* ---------- Weekend card (who page) ---------- */
+.weekend-card p { display: flex; gap: 1.2rem; align-items: center; border: 3px solid #111111; box-shadow: 5px 5px 0 #111111;
+  background: #E6FF00; padding: 1rem 1.3rem; margin: 0.6rem 0 1.4rem; }
+.wk-num { font-size: 3.2rem; font-weight: 800; line-height: 1; color: #111111; flex: none; }
+.wk-text { font-size: 0.98rem; }
+@media (max-width: 575.98px) { .weekend-card p { flex-direction: column; align-items: flex-start; } }

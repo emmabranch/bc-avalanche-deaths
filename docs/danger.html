@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>The danger rating – Danger rated</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./images/favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-07e23dae4c3757ea2bcd5d8a79ca1ee5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-6ee5ca83940505091fe2b3e071f7910d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-cd826a751be13ba3a93038ea45681ba8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6ee5ca83940505091fe2b3e071f7910d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="site_libs/plotly-binding-4.12.1/plotly.js"></script>
+<script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
+<script src="site_libs/jquery-3.5.1/jquery.min.js"></script>
+<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+<script type="ojs-define">
+{"contents":[{"name":"main_rr","value":{"danger":["low","considerable","high"],"rr":[1.91569890231691,4.1358909382842,5.63356202886305],"lcl":[0.606948407558307,2.14028256716082,2.6383925818177],"ucl":[6.04648144494167,7.99221285817075,12.0289229706606]}}]}
+</script>
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./images/motif.svg" alt="" class="navbar-logo light-content">
+    <img src="./images/motif.svg" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Danger rated</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./danger.html" aria-current="page"> 
+<span class="menu-text">Danger rating</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./who.html"> 
+<span class="menu-text">Who, what, where</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./methods.html"> 
+<span class="menu-text">Methods</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./resources.html"> 
+<span class="menu-text">Resources</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/emmabranch/bc-avalanche-deaths"> <i class="bi bi-github" role="img" aria-label="Code on GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">The danger rating</h1>
+<p class="subtitle lead">How often fatal avalanches happened at each level of the public forecast, 2011/12 to 2025/26</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Every winter day, Avalanche Canada and Parks Canada publish an avalanche forecast for each part of BC’s mountains. It rates the danger from <strong>low</strong> to <strong>extreme</strong> for the alpine, treeline, and below-treeline elevation bands. This page compares the 81 fatal avalanche incidents that had a rating with the 32,427 forecast-days in the same seasons, using the alpine rating that people would have read before setting out.</p>
+<div class="danger-chips">
+<p><span class="chip chip-low">Low</span> <span class="chip chip-moderate">Moderate</span> <span class="chip chip-considerable">Considerable</span> <span class="chip chip-high">High</span> <span class="chip chip-extreme">Extreme</span></p>
+</div>
+<section id="considerable-days-carry-most-of-the-deaths" class="level2">
+<h2 class="anchored" data-anchor-id="considerable-days-carry-most-of-the-deaths">Considerable days carry most of the deaths</h2>
+<p>Considerable was the alpine rating on 41% of forecast-days, but 59% of fatal incidents happened on those days. High danger was forecast on 11% of days and accounts for 22% of incidents.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-65beabe7cf4546ce72f2" style="width:100%;height:251px;"></div>
+<script type="application/json" data-for="htmlwidget-65beabe7cf4546ce72f2">{"x":{"visdat":{"76bf5dc36529":["function () ","plotlyVisDat"],"76bf472696d6":["function () ","data"],"76bf3678e018":["function () ","data"],"76bf39c06398":["function () ","data"],"76bf5caadc7":["function () ","data"],"76bf3d56e6c9":["function () ","data"]},"cur_data":"76bf3d56e6c9","attrs":{"76bf472696d6":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","orientation":"h","name":"Low","marker":{"color":"#E6FF00","line":{"color":"#111111","width":1.5}},"text":{},"textposition":"inside","insidetextanchor":"middle","textfont":{"color":"#111111","size":14,"family":"Space Mono, monospace"},"customdata":{},"hovertemplate":"Low: %{x:.1f}% (%{customdata:,})<extra>%{y}<\/extra>","inherit":true},"76bf3678e018":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","orientation":"h","name":"Moderate","marker":{"color":"#FF8C1A","line":{"color":"#111111","width":1.5}},"text":{},"textposition":"inside","insidetextanchor":"middle","textfont":{"color":"#111111","size":14,"family":"Space Mono, monospace"},"customdata":{},"hovertemplate":"Moderate: %{x:.1f}% (%{customdata:,})<extra>%{y}<\/extra>","inherit":true},"76bf39c06398":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","orientation":"h","name":"Considerable","marker":{"color":"#A84000","line":{"color":"#111111","width":1.5}},"text":{},"textposition":"inside","insidetextanchor":"middle","textfont":{"color":"#FFFFFF","size":14,"family":"Space Mono, monospace"},"customdata":{},"hovertemplate":"Considerable: %{x:.1f}% (%{customdata:,})<extra>%{y}<\/extra>","inherit":true},"76bf5caadc7":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","orientation":"h","name":"High","marker":{"color":"#4A1C00","line":{"color":"#111111","width":1.5}},"text":{},"textposition":"inside","insidetextanchor":"middle","textfont":{"color":"#FFFFFF","size":14,"family":"Space Mono, monospace"},"customdata":{},"hovertemplate":"High: %{x:.1f}% (%{customdata:,})<extra>%{y}<\/extra>","inherit":true},"76bf3d56e6c9":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","orientation":"h","name":"Extreme","marker":{"color":"#111111","line":{"color":"#111111","width":1.5}},"text":{},"textposition":"inside","insidetextanchor":"middle","textfont":{"color":"#FFFFFF","size":14,"family":"Space Mono, monospace"},"customdata":{},"hovertemplate":"Extreme: %{x:.1f}% (%{customdata:,})<extra>%{y}<\/extra>","inherit":true}},"layout":{"margin":{"b":40,"l":120,"t":40,"r":10},"barmode":"stack","xaxis":{"domain":[0,1],"automargin":true,"title":"","ticksuffix":"%","range":[0,100],"fixedrange":true,"tickfont":{"family":"Space Mono, ui-monospace, monospace","size":11,"color":"#111111"},"gridcolor":"#DCD4C4","zerolinecolor":"#111111","linecolor":"#111111","showgrid":false},"yaxis":{"domain":[0,1],"automargin":true,"title":"","fixedrange":true,"tickfont":{"family":"Space Mono, ui-monospace, monospace","size":11,"color":"#111111"},"gridcolor":"#DCD4C4","zerolinecolor":"#111111","linecolor":"#111111","showgrid":false,"type":"category","categoryorder":"array","categoryarray":["Fatal incidents","Forecast-days"]},"legend":{"orientation":"h","x":0,"y":1.25,"traceorder":"normal","font":{"family":"Bricolage Grotesque, system-ui, sans-serif","size":12,"color":"#111111"},"bgcolor":"rgba(0,0,0,0)"},"font":{"family":"Bricolage Grotesque, system-ui, sans-serif","size":13,"color":"#111111"},"paper_bgcolor":"#F3EEE3","plot_bgcolor":"#F3EEE3","colorway":["#2340FF","#E0431B","#00664B","#111111"],"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#111111","font":{"family":"Bricolage Grotesque, system-ui, sans-serif","size":12,"color":"#111111"}},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":[7.8977395380392883,4.9382716049382713],"y":["Forecast-days","Fatal incidents"],"type":"bar","orientation":"h","name":"Low","marker":{"color":"#E6FF00","line":{"color":"#111111","width":1.5}},"text":["8%",""],"textposition":["inside","inside"],"insidetextanchor":"middle","textfont":{"color":"#111111","size":14,"family":"Space Mono, monospace"},"customdata":[2561,4],"hovertemplate":["Low: %{x:.1f}% (%{customdata:,})<extra>%{y}<\/extra>","Low: %{x:.1f}% (%{customdata:,})<extra>%{y}<\/extra>"],"error_y":{"color":"rgba(35,64,255,1)"},"error_x":{"color":"rgba(35,64,255,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[40.346007956332684,13.580246913580247],"y":["Forecast-days","Fatal incidents"],"type":"bar","orientation":"h","name":"Moderate","marker":{"color":"#FF8C1A","line":{"color":"#111111","width":1.5}},"text":["40%","14%"],"textposition":["inside","inside"],"insidetextanchor":"middle","textfont":{"color":"#111111","size":14,"family":"Space Mono, monospace"},"customdata":[13083,11],"hovertemplate":["Moderate: %{x:.1f}% (%{customdata:,})<extra>%{y}<\/extra>","Moderate: %{x:.1f}% (%{customdata:,})<extra>%{y}<\/extra>"],"error_y":{"color":"rgba(224,67,27,1)"},"error_x":{"color":"rgba(224,67,27,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[40.904184784284702,59.25925925925926],"y":["Forecast-days","Fatal incidents"],"type":"bar","orientation":"h","name":"Considerable","marker":{"color":"#A84000","line":{"color":"#111111","width":1.5}},"text":["41%","59%"],"textposition":["inside","inside"],"insidetextanchor":"middle","textfont":{"color":"#FFFFFF","size":14,"family":"Space Mono, monospace"},"customdata":[13264,48],"hovertemplate":["Considerable: %{x:.1f}% (%{customdata:,})<extra>%{y}<\/extra>","Considerable: %{x:.1f}% (%{customdata:,})<extra>%{y}<\/extra>"],"error_y":{"color":"rgba(0,102,75,1)"},"error_x":{"color":"rgba(0,102,75,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[10.781139174145002,22.222222222222221],"y":["Forecast-days","Fatal incidents"],"type":"bar","orientation":"h","name":"High","marker":{"color":"#4A1C00","line":{"color":"#111111","width":1.5}},"text":["11%","22%"],"textposition":["inside","inside"],"insidetextanchor":"middle","textfont":{"color":"#FFFFFF","size":14,"family":"Space Mono, monospace"},"customdata":[3496,18],"hovertemplate":["High: %{x:.1f}% (%{customdata:,})<extra>%{y}<\/extra>","High: %{x:.1f}% (%{customdata:,})<extra>%{y}<\/extra>"],"error_y":{"color":"rgba(17,17,17,1)"},"error_x":{"color":"rgba(17,17,17,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.070928547198322381,0],"y":["Forecast-days","Fatal incidents"],"type":"bar","orientation":"h","name":"Extreme","marker":{"color":"#111111","line":{"color":"#111111","width":1.5}},"text":["",""],"textposition":["inside","inside"],"insidetextanchor":"middle","textfont":{"color":"#FFFFFF","size":14,"family":"Space Mono, monospace"},"customdata":[23,0],"hovertemplate":["Extreme: %{x:.1f}% (%{customdata:,})<extra>%{y}<\/extra>","Extreme: %{x:.1f}% (%{customdata:,})<extra>%{y}<\/extra>"],"error_y":{"color":"rgba(35,64,255,1)"},"error_x":{"color":"rgba(35,64,255,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p><span class="small text-muted">Data: Avalanche Canada (avalanche.ca). Analysis and chart: Emma Branch, CC BY 4.0.</span></p>
+</section>
+<section id="rates-by-danger-level" class="level2">
+<h2 class="anchored" data-anchor-id="rates-by-danger-level">Rates by danger level</h2>
+<p>The rate of fatal incidents rose from 0.8 per 1,000 forecast-days at moderate to 3.6 at considerable and 5.1 at high. Low danger days had a rate of 1.6, from only 4 incidents, so that estimate is very uncertain. Extreme danger was forecast on 23 forecast-days, with no fatal incidents.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-de8c55297ce327c2232a" style="width:100%;height:367px;"></div>
+<script type="application/json" data-for="htmlwidget-de8c55297ce327c2232a">{"x":{"visdat":{"76bf69c0de8a":["function () ","plotlyVisDat"]},"cur_data":"76bf69c0de8a","attrs":{"76bf69c0de8a":{"x":{},"y":{},"marker":{"color":["#E6FF00","#FF8C1A","#A84000","#4A1C00"],"line":{"color":"#111111","width":1.5}},"error_y":{"type":"data","symmetric":false,"array":{},"arrayminus":{},"color":"#111111","thickness":1.6000000000000001,"width":8},"customdata":{},"hovertemplate":"<b>%{x}<\/b><br>%{y:.2f} per 1,000 forecast-days<br>95% CI %{customdata[2]:.2f} to %{customdata[3]:.2f}<br>%{customdata[0]} incidents in %{customdata[1]:,} forecast-days<extra><\/extra>","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"","categoryorder":"array","categoryarray":["Low","Moderate","Considerable","High"],"fixedrange":true,"tickfont":{"family":"Space Mono, ui-monospace, monospace","size":11,"color":"#111111"},"gridcolor":"#DCD4C4","zerolinecolor":"#111111","linecolor":"#111111","showgrid":false,"type":"category"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Fatal incidents per 1,000 forecast-days","rangemode":"tozero","fixedrange":true,"tickfont":{"family":"Space Mono, ui-monospace, monospace","size":11,"color":"#111111"},"gridcolor":"#DCD4C4","zerolinecolor":"#111111","linecolor":"#111111","showgrid":true},"font":{"family":"Bricolage Grotesque, system-ui, sans-serif","size":13,"color":"#111111"},"paper_bgcolor":"#F3EEE3","plot_bgcolor":"#F3EEE3","colorway":["#2340FF","#E0431B","#00664B","#111111"],"legend":{"font":{"family":"Bricolage Grotesque, system-ui, sans-serif","size":12,"color":"#111111"},"bgcolor":"rgba(0,0,0,0)"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#111111","font":{"family":"Bricolage Grotesque, system-ui, sans-serif","size":12,"color":"#111111"}},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":["Low","Moderate","Considerable","High"],"y":[1.5618898867629831,0.8407857525032485,3.618817852834741,5.1487414187643017],"marker":{"color":["#E6FF00","#FF8C1A","#A84000","#4A1C00"],"line":{"color":"#111111","width":1.5}},"error_y":{"color":"#111111","type":"data","symmetric":false,"array":[2.4371685573618498,0.66361220769716067,1.1792096035982556,2.9884897790411857],"arrayminus":[1.1363274605129536,0.42106853418659035,0.95058724189661969,2.0972709438216444],"thickness":1.6000000000000001,"width":8},"hovertemplate":["<b>%{x}<\/b><br>%{y:.2f} per 1,000 forecast-days<br>95% CI %{customdata[2]:.2f} to %{customdata[3]:.2f}<br>%{customdata[0]} incidents in %{customdata[1]:,} forecast-days<extra><\/extra>","<b>%{x}<\/b><br>%{y:.2f} per 1,000 forecast-days<br>95% CI %{customdata[2]:.2f} to %{customdata[3]:.2f}<br>%{customdata[0]} incidents in %{customdata[1]:,} forecast-days<extra><\/extra>","<b>%{x}<\/b><br>%{y:.2f} per 1,000 forecast-days<br>95% CI %{customdata[2]:.2f} to %{customdata[3]:.2f}<br>%{customdata[0]} incidents in %{customdata[1]:,} forecast-days<extra><\/extra>","<b>%{x}<\/b><br>%{y:.2f} per 1,000 forecast-days<br>95% CI %{customdata[2]:.2f} to %{customdata[3]:.2f}<br>%{customdata[0]} incidents in %{customdata[1]:,} forecast-days<extra><\/extra>"],"type":"bar","error_x":{"color":"rgba(35,64,255,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p><span class="small text-muted">Bars show crude rates; lines show exact Poisson 95% confidence intervals. Data: Avalanche Canada (avalanche.ca). Analysis and chart: Emma Branch, CC BY 4.0.</span></p>
+</section>
+<section id="rate-ratios" class="level2">
+<h2 class="anchored" data-anchor-id="rate-ratios">Rate ratios</h2>
+<p>Compared with moderate days, and adjusting for differences between seasons, fatal incidents were 4.1 times as frequent per forecast-day at considerable (95% confidence interval 2.1 to 8.0) and 5.6 times as frequent at high (2.6 to 12.0). The rate at low was not statistically different from moderate (1.9, 0.6 to 6.0). Across low, moderate, considerable, and high, the rate rose by a factor of 2.0 with each step up the scale (1.5 to 2.6; test for trend p &lt; 0.001).</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-15d00d81661993041ec1" style="width:100%;height:319px;"></div>
+<script type="application/json" data-for="htmlwidget-15d00d81661993041ec1">{"x":{"visdat":{"76bf5e8fc26e":["function () ","plotlyVisDat"]},"cur_data":"76bf5e8fc26e","attrs":{"76bf5e8fc26e":{"x":{},"y":{},"mode":"markers","marker":{"size":18,"symbol":"diamond","color":["#E6FF00","#A84000","#4A1C00"],"line":{"color":"#111111","width":2}},"error_x":{"type":"data","symmetric":false,"array":{},"arrayminus":{},"color":"#111111","thickness":2,"width":6},"customdata":{},"hovertemplate":"<b>%{y}<\/b><br>Rate ratio %{x:.2f}<br>95% CI %{customdata[0]:.2f} to %{customdata[1]:.2f}<br>%{customdata[2]} incidents<extra><\/extra>","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"},"76bf5e8fc26e.1":{"x":1,"y":"Moderate","type":"scatter","mode":"markers+text","marker":{"size":16,"symbol":"diamond-open","color":"#111111","line":{"width":2.5}},"text":"  reference level (1.0)","textposition":"middle right","textfont":{"family":"Space Mono, monospace","size":12,"color":"#5A544A"},"hovertemplate":"<b>Moderate<\/b><br>Reference level: rate ratio 1 by definition<br>11 incidents<extra><\/extra>","inherit":false}},"layout":{"margin":{"b":40,"l":110,"t":25,"r":10},"showlegend":false,"xaxis":{"domain":[0,1],"automargin":true,"title":"Rate ratio compared with moderate (log scale)","type":"log","tickvals":[0.5,1,2,4,8,16],"ticktext":["0.5","1","2","4","8","16"],"range":[-0.3979400086720376,1.3010299956639813],"fixedrange":true,"tickfont":{"family":"Space Mono, ui-monospace, monospace","size":11,"color":"#111111"},"gridcolor":"#DCD4C4","zerolinecolor":"#111111","linecolor":"#111111","showgrid":true},"yaxis":{"domain":[0,1],"automargin":true,"title":"","categoryorder":"array","categoryarray":["High","Considerable","Moderate","Low"],"fixedrange":true,"tickfont":{"family":"Space Mono, ui-monospace, monospace","size":11,"color":"#111111"},"gridcolor":"#DCD4C4","zerolinecolor":"#111111","linecolor":"#111111","showgrid":false,"type":"category"},"shapes":[{"type":"line","x0":1,"x1":1,"xref":"x","y0":0,"y1":1,"yref":"paper","line":{"color":"#111111","dash":"dot","width":1.5}}],"font":{"family":"Bricolage Grotesque, system-ui, sans-serif","size":13,"color":"#111111"},"paper_bgcolor":"#F3EEE3","plot_bgcolor":"#F3EEE3","colorway":["#2340FF","#E0431B","#00664B","#111111"],"legend":{"font":{"family":"Bricolage Grotesque, system-ui, sans-serif","size":12,"color":"#111111"},"bgcolor":"rgba(0,0,0,0)"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#111111","font":{"family":"Bricolage Grotesque, system-ui, sans-serif","size":12,"color":"#111111"}},"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":[1.915698902316906,4.1358909382842022,5.633562028863051],"y":["Low","Considerable","High"],"mode":"markers","marker":{"color":["#E6FF00","#A84000","#4A1C00"],"size":18,"symbol":"diamond","line":{"color":"#111111","width":2}},"error_x":{"color":"#111111","type":"data","symmetric":false,"array":[4.1307825426247611,3.8563219198865522,6.3953609417975938],"arrayminus":[1.3087504947585984,1.995608371123387,2.9951694470453512],"thickness":2,"width":6},"hovertemplate":["<b>%{y}<\/b><br>Rate ratio %{x:.2f}<br>95% CI %{customdata[0]:.2f} to %{customdata[1]:.2f}<br>%{customdata[2]} incidents<extra><\/extra>","<b>%{y}<\/b><br>Rate ratio %{x:.2f}<br>95% CI %{customdata[0]:.2f} to %{customdata[1]:.2f}<br>%{customdata[2]} incidents<extra><\/extra>","<b>%{y}<\/b><br>Rate ratio %{x:.2f}<br>95% CI %{customdata[0]:.2f} to %{customdata[1]:.2f}<br>%{customdata[2]} incidents<extra><\/extra>"],"type":"scatter","error_y":{"color":"rgba(35,64,255,1)"},"line":{"color":"rgba(35,64,255,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[1],"y":["Moderate"],"type":"scatter","mode":"markers+text","marker":{"color":"#111111","size":16,"symbol":"diamond-open","line":{"color":"rgba(224,67,27,1)","width":2.5}},"text":"  reference level (1.0)","textposition":"middle right","textfont":{"family":"Space Mono, monospace","size":12,"color":"#5A544A"},"hovertemplate":"<b>Moderate<\/b><br>Reference level: rate ratio 1 by definition<br>11 incidents<extra><\/extra>","error_y":{"color":"rgba(224,67,27,1)"},"error_x":{"color":"rgba(224,67,27,1)"},"line":{"color":"rgba(224,67,27,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p><span class="small text-muted">Poisson regression of fatal incidents on alpine danger level, with forecast-days as the offset, adjusted for season. Diamonds are rate ratios and lines are 95% confidence intervals. Moderate is the comparison level, so its rate ratio is 1 by definition and has no interval. Data: Avalanche Canada (avalanche.ca). Analysis and chart: Emma Branch, CC BY 4.0.</span></p>
+</section>
+<section id="does-it-hold-up" class="level2">
+<h2 class="anchored" data-anchor-id="does-it-hold-up">Does it hold up?</h2>
+<p>The pattern is the same whichever way the analysis is cut. Each row below changes one choice: the elevation band, the activities included, the months, the forecasting agencies, or the period. Considerable and high stay well above moderate in every version.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-7c1433c67d55ddc9904a" style="width:100%;height:541px;"></div>
+<script type="application/json" data-for="htmlwidget-7c1433c67d55ddc9904a">{"x":{"visdat":{"76bf42933a4a":["function () ","plotlyVisDat"],"76bf4fd7f26b":["function () ","data"],"76bf6a6c77c0":["function () ","data"]},"cur_data":"76bf6a6c77c0","attrs":{"76bf4fd7f26b":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"markers","name":"Considerable","marker":{"size":12,"color":"#A84000","line":{"color":"#111111","width":1.5},"symbol":"circle"},"error_x":{"type":"data","symmetric":false,"array":{},"arrayminus":{},"color":"#A84000","thickness":2,"width":0},"customdata":{},"hovertemplate":"<b>Considerable<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","inherit":true},"76bf6a6c77c0":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"markers","name":"High","marker":{"size":12,"color":"#4A1C00","line":{"color":"#111111","width":1.5},"symbol":"square"},"error_x":{"type":"data","symmetric":false,"array":{},"arrayminus":{},"color":"#4A1C00","thickness":2,"width":0},"customdata":{},"hovertemplate":"<b>High<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","inherit":true}},"layout":{"margin":{"b":40,"l":20,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"Rate ratio compared with moderate (log scale)","type":"log","tickvals":[1,2,4,8,16,32],"ticktext":["1","2","4","8","16","32"],"range":[-0.096910013008056392,1.6020599913279623],"fixedrange":true,"tickfont":{"family":"Space Mono, ui-monospace, monospace","size":11,"color":"#111111"},"gridcolor":"#DCD4C4","zerolinecolor":"#111111","linecolor":"#111111","showgrid":true},"yaxis":{"domain":[0,1],"automargin":true,"title":"","categoryorder":"array","categoryarray":["Flexible areas only (2022/23 to 2025/26)","Fixed regions only (2011/12 to 2021/22), adjusted for season and region","Parks Canada forecasts excluded","Every rated day (no seasonal window)","Mid-winter only (December to March)","Heli- and cat-skiing excluded","Highest rating across elevation bands","Treeline rating","Deaths instead of incidents","Crude: alpine rating, no adjustment","Main analysis: alpine rating, adjusted for season"],"fixedrange":true,"tickfont":{"size":11,"family":"Space Mono, ui-monospace, monospace","color":"#111111"},"gridcolor":"#DCD4C4","zerolinecolor":"#111111","linecolor":"#111111","showgrid":false,"type":"category"},"shapes":[{"type":"line","x0":1,"x1":1,"xref":"x","y0":0,"y1":1,"yref":"paper","line":{"color":"#111111","dash":"dot","width":1.5}}],"legend":{"orientation":"h","x":0,"y":1.0800000000000001,"font":{"family":"Bricolage Grotesque, system-ui, sans-serif","size":12,"color":"#111111"},"bgcolor":"rgba(0,0,0,0)"},"font":{"family":"Bricolage Grotesque, system-ui, sans-serif","size":13,"color":"#111111"},"paper_bgcolor":"#F3EEE3","plot_bgcolor":"#F3EEE3","colorway":["#2340FF","#E0431B","#00664B","#111111"],"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#111111","font":{"family":"Bricolage Grotesque, system-ui, sans-serif","size":12,"color":"#111111"}},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":[4.1358909382842022,4.304090360785171,4.1679617814698977,2.9183564499404842,5.247787880222412,3.085010648824694,3.9836467157738009,4.1689806403904095,4.9816667869242508,3.613080058273638,5.3366251442993526],"y":["Main analysis: alpine rating, adjusted for season","Crude: alpine rating, no adjustment","Deaths instead of incidents","Treeline rating","Highest rating across elevation bands","Heli- and cat-skiing excluded","Mid-winter only (December to March)","Every rated day (no seasonal window)","Parks Canada forecasts excluded","Fixed regions only (2011/12 to 2021/22), adjusted for season and region","Flexible areas only (2022/23 to 2025/26)"],"type":"scatter","mode":"markers","name":"Considerable","marker":{"color":"#A84000","size":12,"line":{"color":"#111111","width":1.5},"symbol":"circle"},"error_x":{"color":"#A84000","type":"data","symmetric":false,"array":[3.8563219198865522,3.9833448913321519,3.4747586305909737,1.9669202765027149,5.4532650558276687,3.0024313047071161,3.947384460544233,3.8896436728179458,5.2197211747503616,4.2395813695840818,13.413429378054287],"arrayminus":[1.995608371123387,2.0687553904068627,1.8949615308811989,1.174994743773633,2.6742768621585773,1.5215804303500813,1.9827163445149716,2.0122354064100922,2.5489582114658242,1.950669469529335,3.8177192714222894],"thickness":2,"width":0},"hovertemplate":["<b>Considerable<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>Considerable<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>Considerable<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>Considerable<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>Considerable<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>Considerable<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>Considerable<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>Considerable<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>Considerable<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>Considerable<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>Considerable<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>"],"error_y":{"color":"rgba(35,64,255,1)"},"line":{"color":"rgba(35,64,255,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[5.633562028863051,6.1237258165175721,7.2492051112567264,3.1167121060736203,6.8891832771109485,5.0645688676607206,5.056520453423885,5.6468382847976395,6.857911216183771,5.1970301127752041,5.1493637972927289],"y":["Main analysis: alpine rating, adjusted for season","Crude: alpine rating, no adjustment","Deaths instead of incidents","Treeline rating","Highest rating across elevation bands","Heli- and cat-skiing excluded","Mid-winter only (December to March)","Every rated day (no seasonal window)","Parks Canada forecasts excluded","Fixed regions only (2011/12 to 2021/22), adjusted for season and region","Flexible areas only (2022/23 to 2025/26)"],"type":"scatter","mode":"markers","name":"High","marker":{"color":"#4A1C00","size":12,"line":{"color":"#111111","width":1.5},"symbol":"square"},"error_x":{"color":"#4A1C00","type":"data","symmetric":false,"array":[6.3953609417975938,6.8413937047178557,6.9595838361691449,3.5061364567785929,8.564046037884852,5.9474519706861111,6.0859840002992351,6.4109744491228122,8.5528436234997844,7.2382444859572139,20.397672175468472],"arrayminus":[2.9951694470453512,3.2313484794276257,3.5507213812558658,1.6499875901860868,3.8179257905240385,2.7353090349914564,2.7618479045293007,3.0023468402627609,3.8060849598895721,3.0250537902060666,4.1114372235351757],"thickness":2,"width":0},"hovertemplate":["<b>High<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>High<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>High<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>High<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>High<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>High<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>High<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>High<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>High<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>High<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>","<b>High<\/b><br>%{y}<br>Rate ratio %{x:.2f} (%{customdata[0]:.2f} to %{customdata[1]:.2f})<br>%{customdata[2]} incidents<extra><\/extra>"],"error_y":{"color":"rgba(224,67,27,1)"},"line":{"color":"rgba(224,67,27,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p><span class="small text-muted">Each row is a separate model; details on the <a href="./methods.html">Methods</a> page. The last two rows split the study period where Avalanche Canada changed from fixed forecast regions to areas drawn each day. Data: Avalanche Canada (avalanche.ca). Analysis and chart: Emma Branch, CC BY 4.0.</span></p>
+</section>
+<section id="the-missing-denominator-try-it-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="the-missing-denominator-try-it-yourself">The missing denominator: try it yourself</h2>
+<p>These rates are per forecast-day, not per person, because nobody counts how many people are in avalanche terrain each day. Many people stay home or choose simpler terrain when the danger is high. If fewer people are out on high days, each person who does go out faces a higher risk than the forecast-day rate ratio suggests.</p>
+<p>Move the sliders to set how many fewer people you think are out on considerable and high days than on moderate days. The rate ratios update to show the risk <strong>per person</strong> under that assumption. These are what-if numbers, not data.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="201" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 200;"><span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a>viewof fewerCons <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">80</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Fewer people on considerable days (%)"</span>})</span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a>viewof fewerHigh <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">80</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Fewer people on high days (%)"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="207" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 206;"><span id="cb2-207"><a href="#cb2-207" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> <span class="fu">transpose</span>(main_rr)</span>
+<span id="cb2-208"><a href="#cb2-208" aria-hidden="true" tabindex="-1"></a>adj <span class="op">=</span> (level<span class="op">,</span> fewer) <span class="kw">=&gt;</span> {</span>
+<span id="cb2-209"><a href="#cb2-209" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> r <span class="op">=</span> rows<span class="op">.</span><span class="fu">find</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">danger</span> <span class="op">===</span> level)</span>
+<span id="cb2-210"><a href="#cb2-210" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> w <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> fewer <span class="op">/</span> <span class="dv">100</span></span>
+<span id="cb2-211"><a href="#cb2-211" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> {<span class="dt">rr</span><span class="op">:</span> r<span class="op">.</span><span class="at">rr</span> <span class="op">/</span> w<span class="op">,</span> <span class="dt">lcl</span><span class="op">:</span> r<span class="op">.</span><span class="at">lcl</span> <span class="op">/</span> w<span class="op">,</span> <span class="dt">ucl</span><span class="op">:</span> r<span class="op">.</span><span class="at">ucl</span> <span class="op">/</span> w}</span>
+<span id="cb2-212"><a href="#cb2-212" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-213"><a href="#cb2-213" aria-hidden="true" tabindex="-1"></a>cons <span class="op">=</span> <span class="fu">adj</span>(<span class="st">"considerable"</span><span class="op">,</span> fewerCons)</span>
+<span id="cb2-214"><a href="#cb2-214" aria-hidden="true" tabindex="-1"></a>high <span class="op">=</span> <span class="fu">adj</span>(<span class="st">"high"</span><span class="op">,</span> fewerHigh)</span>
+<span id="cb2-215"><a href="#cb2-215" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;div class="scenario-cards"&gt;</span></span>
+<span id="cb2-216"><a href="#cb2-216" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="scenario-card scenario-considerable"&gt;</span></span>
+<span id="cb2-217"><a href="#cb2-217" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div class="scenario-label"&gt;Considerable vs moderate, per person&lt;/div&gt;</span></span>
+<span id="cb2-218"><a href="#cb2-218" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div class="scenario-num"&gt;</span><span class="sc">${</span>cons<span class="op">.</span><span class="at">rr</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">×&lt;/div&gt;</span></span>
+<span id="cb2-219"><a href="#cb2-219" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div class="scenario-ci"&gt;95% CI </span><span class="sc">${</span>cons<span class="op">.</span><span class="at">lcl</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs"> to </span><span class="sc">${</span>cons<span class="op">.</span><span class="at">ucl</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb2-220"><a href="#cb2-220" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/div&gt;</span></span>
+<span id="cb2-221"><a href="#cb2-221" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div class="scenario-card scenario-high"&gt;</span></span>
+<span id="cb2-222"><a href="#cb2-222" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div class="scenario-label"&gt;High vs moderate, per person&lt;/div&gt;</span></span>
+<span id="cb2-223"><a href="#cb2-223" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div class="scenario-num"&gt;</span><span class="sc">${</span>high<span class="op">.</span><span class="at">rr</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">×&lt;/div&gt;</span></span>
+<span id="cb2-224"><a href="#cb2-224" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div class="scenario-ci"&gt;95% CI </span><span class="sc">${</span>high<span class="op">.</span><span class="at">lcl</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs"> to </span><span class="sc">${</span>high<span class="op">.</span><span class="at">ucl</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb2-225"><a href="#cb2-225" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/div&gt;</span></span>
+<span id="cb2-226"><a href="#cb2-226" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p><span class="small text-muted">With both sliders at 0, the numbers match the forecast-day rate ratios above. With 50% fewer people on high days, the per-person rate ratio for high doubles. The interval widths assume the exposure pattern is known exactly, which it is not.</span></p>
+</section>
+<section id="what-this-does-and-does-not-show" class="level2">
+<h2 class="anchored" data-anchor-id="what-this-does-and-does-not-show">What this does and does not show</h2>
+<ul>
+<li><strong>It shows</strong> that fatal avalanches in BC have been concentrated on days rated considerable and high, far beyond those levels’ share of the winter.</li>
+<li><strong>It does not show</strong> the risk to any one person on any one day. That depends on the terrain, the group, their decisions, and how many people are out, none of which is in these data.</li>
+<li><strong>Considerable</strong> is the level where many people still travel in avalanche terrain, which is one reason it accounts for the largest number of deaths.</li>
+<li>More on the data and models on the <a href="./methods.html">Methods</a> page.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- Shared portfolio footer. Master copy: /Users/ecox/projects/_brand-kit/footer.html -->
+<footer class="eb-footer" role="contentinfo">
+  <div class="eb-footer-inner">
+    <div class="eb-footer-name">Emma Branch</div>
+    <div class="eb-footer-tag">Epidemiologist and data analyst, British Columbia</div>
+    <div class="eb-footer-heading">Portfolio projects</div>
+    <nav class="eb-footer-projects" aria-label="Portfolio projects">
+      <a href="https://emmabranch.github.io/redcap-starter-kit/">REDCap starter kit</a>
+      <a href="https://emmabranch.github.io/bc-housing-indicators/">BC municipal housing indicators</a>
+      <a href="https://emmabranch.github.io/bc-fish-stock-status/">BC fish stock status</a>
+      <a href="https://emmabranch.github.io/bc-lightstation-qc/">BC lightstation sea temperatures</a>
+      <a href="https://emmabranch.github.io/bc-wildfire-bigquery/">BC wildfire history</a>
+      <a href="https://emmabranch.github.io/vch-climate-equity-profile/">VCH climate equity profile</a>
+      <a href="https://emmabranch.shinyapps.io/bc-salmon-explorer">BC Salmon Explorer</a>
+      <a href="https://emmabranch.github.io/ontario-claims-caribou/">Ontario mining claims and caribou</a>
+      <a href="https://emmabranch.github.io/salish-sea-whales/">Whales of the Salish Sea</a>
+      <a href="https://emmabranch.github.io/bike-recall-surveillance/">Bike recall surveillance</a>
+      <a href="https://emmabranch.github.io/gravel-geometry/">Gravel geometry explorer</a>
+      <a href="https://emmabranch.github.io/scotland-seas-indicators/">State of Scotland's Seas</a>
+      <a href="https://emmabranch.github.io/chronic-disease-sex-gaps/">Tipping the Scales</a>
+      <a href="https://emmabranch.github.io/bc-sasquatch/">Where would Sasquatch live?</a>
+      <a href="https://emmabranch.github.io/bc-bear-conflict/">Bears, berries, and bins</a>
+      <a href="https://emmabranch.github.io/bc-cascadia-scenario/">The Big One, Block by Block</a>
+      <a href="https://emmabranch.github.io/bc-white-christmas/">Will it be a white Christmas?</a>
+    </nav>
+    <div class="eb-footer-contact">
+      <a href="https://github.com/emmabranch">GitHub</a>
+      <a href="https://www.linkedin.com/in/embranch/">LinkedIn</a>
+      <a href="mailto:emma.branch@gmail.com">emma.branch@gmail.com</a>
+    </div>
+  </div>
+</footer>
+<script>
+  /* Quarto places included HTML inside the page layout. Move the top bar
+     and footer to the edges of the page so they span the full width. */
+  document.addEventListener("DOMContentLoaded", function () {
+    var bar = document.querySelector(".eb-topbar");
+    if (bar) document.body.insertBefore(bar, document.body.firstChild);
+    /* Optional hero for single-page reports (report-hero.html): put it
+       straight after the top bar, above the report itself. */
+    var rhero = document.querySelector(".eb-report-hero");
+    if (rhero) {
+      if (bar) bar.parentNode.insertBefore(rhero, bar.nextSibling);
+      else document.body.insertBefore(rhero, document.body.firstChild);
+      document.body.classList.add("has-report-hero");
+      /* The report card is lifted over the hero, which makes each section's
+         offsetTop relative to the card instead of the page. Quarto's table of
+         contents reads offsetTop, so give each section its true page position. */
+      document.querySelectorAll("main.content section[id]").forEach(function (sec) {
+        Object.defineProperty(sec, "offsetTop", {
+          configurable: true,
+          get: function () { return this.getBoundingClientRect().top + window.scrollY; }
+        });
+      });
+      /* Optional background stripes drawn by R inside the report
+         (a div with class "eb-hero-stripes"): move them into the hero. */
+      var stripes = document.querySelector(".eb-hero-stripes");
+      if (stripes) { stripes.classList.add("hero-bg"); rhero.insertBefore(stripes, rhero.firstChild); }
+    }
+    var foot = document.querySelector(".eb-footer");
+    if (foot) {
+      /* On websites, put it just above Quarto's own footer (which holds the
+         project disclaimer); otherwise at the very end of the page. */
+      var qfoot = document.querySelector("footer.footer");
+      if (qfoot) qfoot.parentNode.insertBefore(foot, qfoot);
+      else document.body.appendChild(foot);
+    }
+    /* On phones, close the navbar menu after a link is tapped. Links to a
+       section of the same page don't reload it, so the menu would stay open. */
+    document.querySelectorAll(".navbar-collapse .nav-link:not(.dropdown-toggle)").forEach(function (link) {
+      link.addEventListener("click", function () {
+        var menu = document.querySelector(".navbar-collapse.show");
+        if (menu && window.bootstrap) window.bootstrap.Collapse.getOrCreateInstance(menu).hide();
+      });
+    });
+    /* Hide Quarto's empty footer columns so they don't add space on phones */
+    document.querySelectorAll(".nav-footer-left, .nav-footer-right").forEach(function (el) {
+      if (!el.children.length && !el.textContent.replace(/[\s\u00a0]/g, "")) el.style.display = "none";
+    });
+  });
+</script>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBmZXdlckNvbnMgPSBJbnB1dHMucmFuZ2UoWzAsIDgwXSwge3ZhbHVlOiAwLCBzdGVwOiA1LCBsYWJlbDogXCJGZXdlciBwZW9wbGUgb24gY29uc2lkZXJhYmxlIGRheXMgKCUpXCJ9KVxudmlld29mIGZld2VySGlnaCA9IElucHV0cy5yYW5nZShbMCwgODBdLCB7dmFsdWU6IDAsIHN0ZXA6IDUsIGxhYmVsOiBcIkZld2VyIHBlb3BsZSBvbiBoaWdoIGRheXMgKCUpXCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicm93cyA9IHRyYW5zcG9zZShtYWluX3JyKVxuYWRqID0gKGxldmVsLCBmZXdlcikgPT4ge1xuICBjb25zdCByID0gcm93cy5maW5kKGQgPT4gZC5kYW5nZXIgPT09IGxldmVsKVxuICBjb25zdCB3ID0gMSAtIGZld2VyIC8gMTAwXG4gIHJldHVybiB7cnI6IHIucnIgLyB3LCBsY2w6IHIubGNsIC8gdywgdWNsOiByLnVjbCAvIHd9XG59XG5jb25zID0gYWRqKFwiY29uc2lkZXJhYmxlXCIsIGZld2VyQ29ucylcbmhpZ2ggPSBhZGooXCJoaWdoXCIsIGZld2VySGlnaClcbmh0bWxgPGRpdiBjbGFzcz1cInNjZW5hcmlvLWNhcmRzXCI+XG4gIDxkaXYgY2xhc3M9XCJzY2VuYXJpby1jYXJkIHNjZW5hcmlvLWNvbnNpZGVyYWJsZVwiPlxuICAgIDxkaXYgY2xhc3M9XCJzY2VuYXJpby1sYWJlbFwiPkNvbnNpZGVyYWJsZSB2cyBtb2RlcmF0ZSwgcGVyIHBlcnNvbjwvZGl2PlxuICAgIDxkaXYgY2xhc3M9XCJzY2VuYXJpby1udW1cIj4ke2NvbnMucnIudG9GaXhlZCgxKX3DlzwvZGl2PlxuICAgIDxkaXYgY2xhc3M9XCJzY2VuYXJpby1jaVwiPjk1JSBDSSAke2NvbnMubGNsLnRvRml4ZWQoMSl9IHRvICR7Y29ucy51Y2wudG9GaXhlZCgxKX08L2Rpdj5cbiAgPC9kaXY+XG4gIDxkaXYgY2xhc3M9XCJzY2VuYXJpby1jYXJkIHNjZW5hcmlvLWhpZ2hcIj5cbiAgICA8ZGl2IGNsYXNzPVwic2NlbmFyaW8tbGFiZWxcIj5IaWdoIHZzIG1vZGVyYXRlLCBwZXIgcGVyc29uPC9kaXY+XG4gICAgPGRpdiBjbGFzcz1cInNjZW5hcmlvLW51bVwiPiR7aGlnaC5yci50b0ZpeGVkKDEpfcOXPC9kaXY+XG4gICAgPGRpdiBjbGFzcz1cInNjZW5hcmlvLWNpXCI+OTUlIENJICR7aGlnaC5sY2wudG9GaXhlZCgxKX0gdG8gJHtoaWdoLnVjbC50b0ZpeGVkKDEpfTwvZGl2PlxuICA8L2Rpdj5cbjwvZGl2PmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnZmV3ZXJDb25zJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2Zld2VySGlnaCcpIn1dfQ==
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/emmabranch\.github\.io\/bc-avalanche-deaths\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Personal project by Emma Branch. Analysis of Avalanche Canada incident and forecast data; not affiliated with or endorsed by Avalanche Canada.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

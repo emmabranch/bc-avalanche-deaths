@@ -4,10 +4,32 @@ page-layout: article
 toc: false
 ---
 
-<!-- Placeholder home page. The stat boxes and key findings are
-     added once the data are in hand. -->
+```{r}
+#| label: setup
+#| include: false
+# Numbers for the stat boxes and key findings, calculated from the aggregate
+# results (results/*.csv, from R/04_models.R) and the cleaned incident file
+# (data/incidents.csv, from R/03_read_avcan.R; not in Git). Never typed by hand.
+library(dplyr)
+source("R/site_helpers.R")
+inc   <- readr::read_csv("data/incidents.csv", show_col_types = FALSE)
+rates <- readr::read_csv("results/rates_by_danger.csv", show_col_types = FALSE)
+rr    <- readr::read_csv("results/rate_ratios.csv", show_col_types = FALSE)
+wk    <- readr::read_csv("results/weekend.csv", show_col_types = FALSE)
 
-::::: {.hero-full .column-screen}
+main <- rr |> filter(startsWith(analysis, "Main"))
+rr_of <- function(level, col = "rr") main[[col]][main$danger == level]
+share <- rates |> mutate(p_days = 100 * forecast_days / sum(forecast_days),
+                         p_inc  = 100 * incidents / sum(incidents))
+p_of <- function(level, col) round(share[[col]][share$danger_alp == level])
+n_seasons <- n_distinct(inc$season)
+pct_sled  <- round(100 * sum(inc$fatalities[inc$activity_lab == "Snowmobiling"]) / sum(inc$fatalities))
+```
+
+<!-- Hero background: one stripe per week, coloured by the average
+     alpine danger rating across BC, made by R/05_banner.R. -->
+
+::::: {.hero-full .column-screen style="background-image: url('figures/banner_stripes.png');"}
 
 ```{=html}
 <img class="hero-motif" src="images/motif.svg" alt="">
@@ -19,14 +41,48 @@ toc: false
 
 # Danger rated: avalanche deaths in BC. [Who dies, and what the forecast said that day.]{.accent}
 
-Fatal avalanche incidents in British Columbia compared with the public avalanche forecast issued for the same day and region.
+Fatal avalanche incidents in British Columbia over `r n_seasons` winters, compared with the public avalanche forecast issued for the same day and region.
 
-[How it was built](methods.qmd){.btn .btn-accent} [Code on GitHub](https://github.com/emmabranch/bc-avalanche-deaths){.btn .btn-ghost}
+[See the danger rating](danger.qmd){.btn .btn-accent} [How it was built](methods.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/bc-avalanche-deaths){.btn .btn-ghost}
 
 ::::
 
 :::::
 
+<!-- Stat boxes: calculated from the results files, never typed in by hand. -->
+
+:::: {.stat-row .lift}
+::: {.stat-box}
+[`r sum(inc$fatalities)`]{.num}
+
+[people died in `r nrow(inc)` fatal avalanche incidents, 2011/12 to 2025/26]{.lab}
+:::
+::: {.stat-box}
+[`r p_of("considerable", "p_inc")`%]{.num}
+
+[of rated incidents happened on considerable days, `r p_of("considerable", "p_days")`% of forecast-days]{.lab}
+:::
+::: {.stat-box}
+[`r fmt_rr(rr_of("high"))`×]{.num}
+
+[the rate of fatal incidents per forecast-day at high danger, compared with moderate]{.lab}
+:::
+::: {.stat-box}
+[`r pct_sled`%]{.num}
+
+[of the people who died were snowmobiling]{.lab}
+:::
+::::
+
+## Key findings
+
+- **Fatal avalanches cluster on considerable and high days.** Compared with moderate, fatal incidents were `r fmt_rr(rr_of("considerable"))` times as frequent per forecast-day at considerable (95% confidence interval `r fmt_ci(rr_of("considerable", "lcl"), rr_of("considerable", "ucl"))`) and `r fmt_rr(rr_of("high"))` times as frequent at high (`r fmt_ci(rr_of("high", "lcl"), rr_of("high", "ucl"))`). [Danger rating](danger.qmd)
+- **The pattern holds up.** Changing the elevation band, activities, months, agencies, or period gives the same picture. [Does it hold up?](danger.qmd#does-it-hold-up)
+- **The rates are per forecast-day, not per person.** Nobody counts how many people are out each day. If fewer people go out when the danger is high, the risk to each person is higher than these numbers show. [Try the what-if sliders](danger.qmd#the-missing-denominator-try-it-yourself)
+- **Snowmobilers and backcountry skiers account for most deaths.** Weekends saw `r fmt_rr(wk$rr)` times as many fatal incidents per forecast-day as weekdays, and February and March are the peak months. [Who, what, where](who.qmd)
+
 ## About this site
 
-This site is being built. Results will appear here once the data request to Avalanche Canada is answered.
+Each winter day, Avalanche Canada and Parks Canada rate the avalanche danger for BC's mountains from low to extreme. This site counts how often fatal avalanches happened at each rating, using Avalanche Canada's incident records and forecast archive. It shows aggregate counts and rates only, with no details of the people who died.
+
+It is a statistical description of the past, not safety advice. For conditions today, read the [avalanche forecast](https://avalanche.ca/forecasts) before going into the mountains.

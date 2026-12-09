@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c159b56c4777af486cc101795ca01c4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ee54976513601dcd68967d73dd06806d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-c159b56c4777af486cc101795ca01c4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6ee5ca83940505091fe2b3e071f7910d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-cd826a751be13ba3a93038ea45681ba8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6ee5ca83940505091fe2b3e071f7910d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -108,6 +108,14 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Overview</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./danger.html"> 
+<span class="menu-text">Danger rating</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./who.html"> 
+<span class="menu-text">Who, what, where</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link active" href="./methods.html" aria-current="page"> 
 <span class="menu-text">Methods</span></a>
   </li>  
@@ -162,134 +170,129 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Work in progress
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The forecast side of this analysis is complete. The incident side is waiting on a data request to Avalanche Canada, so the sections marked <em>pending</em> describe the planned methods.</p>
-</div>
-</div>
 <section id="question" class="level2">
 <h2 class="anchored" data-anchor-id="question">Question</h2>
-<p>In British Columbia, who dies in avalanches, doing what, where, and on days of which forecast danger rating? The main measure is the rate of fatal avalanche incidents per forecast area-day at each danger level, compared across levels as rate ratios.</p>
+<p>In British Columbia, who dies in avalanches, doing what, where, and on days of which forecast danger rating? The main measure is the rate of fatal avalanche incidents per forecast-day at each alpine danger level, compared across levels as rate ratios.</p>
 </section>
 <section id="data-sources" class="level2">
 <h2 class="anchored" data-anchor-id="data-sources">Data sources</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Data</th>
 <th>Source</th>
-<th>Years used</th>
+<th>Years</th>
 <th>Terms</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Daily avalanche danger ratings by forecast area and elevation band</td>
-<td>Avalanche Canada public forecast API, forecast archive (includes Parks Canada forecasts for Glacier National Park and Banff, Yoho and Kootenay)</td>
-<td>2011/12 to 2021/22</td>
-<td>Avalanche Canada Terms of Use; analysis only</td>
+<td>Fatal avalanche incidents in BC, matched to the forecast for the incident’s location and day</td>
+<td>Compiled for this project by Avalanche Canada from its <a href="https://incidents.avalanche.ca">fatal avalanche incident database</a></td>
+<td>2011/12 to 2025/26</td>
+<td>Used with Avalanche Canada’s permission; aggregate results only</td>
 </tr>
 <tr class="even">
-<td>Fatal avalanche incidents (<em>pending</em>)</td>
-<td>Avalanche Canada fatal avalanche incident database</td>
-<td>2011/12 to 2021/22</td>
-<td>Avalanche Canada Terms of Use; analysis only</td>
+<td>Daily danger ratings by elevation band for every forecast covering part of BC, including Parks Canada forecasts</td>
+<td>Compiled for this project by Avalanche Canada from its <a href="https://avalanche.ca/forecasts">forecast archive</a></td>
+<td>2011/12 to 2025/26</td>
+<td>As above</td>
 </tr>
 </tbody>
 </table>
-<p>Avalanche Canada’s Terms of Use require written consent to reproduce its material, and no open licence is stated. A data request has been sent. Until it is answered, this site is analysis only: no tables or forecast text are reproduced, no data are offered for download, and the raw files are not in the code repository. No names or identifying details of the people who died are used or shown.</p>
+<p>Avalanche Canada agreed to the use of these files in December 2026 on these terms: aggregate results only, no identifying details, no redistribution of the raw files, and credit to Avalanche Canada with links to the incident database and forecasts. The incident file has no names, narratives, or locations finer than the forecast. The site shows counts, rates, and model results only. The raw and cleaned files are not in the code repository, and no data are offered for download.</p>
+<p>An earlier version of the forecast data was downloaded from Avalanche Canada’s public forecast archive (R/01 and R/02 in the code). It is kept only as a check: on the forecast-days in both sources, 99.7% had the same alpine rating.</p>
 </section>
 <section id="study-design" class="level2">
 <h2 class="anchored" data-anchor-id="study-design">Study design</h2>
 <p>This is an ecological analysis of fatal incidents against forecast conditions. It is not a cohort study, because the people exposed on each day are not counted (see <a href="#the-missing-denominator">The missing denominator</a>).</p>
 <ul>
-<li><strong>Study period:</strong> the 11 forecast seasons from 2011/12 to 2021/22. Avalanche Canada’s forecasts for later seasons are not in the archive used here.</li>
-<li><strong>Unit of analysis:</strong> the forecast area-day, meaning one forecast area on one day with a danger rating in force.</li>
-<li><strong>Areas:</strong> 15 BC regions. Renamed areas were joined up under one name (for example, North Columbia - Monashees &amp; Selkirks became North Columbia). Banff, Yoho and Kootenay National Parks is included because Yoho and Kootenay are in BC, although Banff is in Alberta. Little Yoho and Whistler Blackcomb are excluded because they sit inside larger areas. Alberta, Yukon, and Newfoundland areas are excluded.</li>
-<li><strong>Denominator:</strong> 22,705 rated BC area-days.</li>
+<li><strong>Study period:</strong> the 15 forecast seasons from 2011/12 to 2025/26.</li>
+<li><strong>Unit of analysis:</strong> the forecast-day, meaning one published forecast on one day with a danger rating.</li>
+<li><strong>Forecast regions:</strong> until 2021/22, Avalanche Canada forecast for fixed regions. From 2022/23, it groups small subregions into forecast areas each day, so the areas change from day to day. Every forecast that covers part of BC is included, as published. Comparisons between regions are made only within the fixed-region period.</li>
+<li><strong>Core window:</strong> 1 December to 18 April in every season. Before 2022/23, the archive covers only these dates for many regions, so the same window is applied to every season to keep them comparable. All rated fatal incidents fall within it. A sensitivity analysis uses every rated day.</li>
+<li><strong>Denominator:</strong> 32,427 rated forecast-days in the core window.</li>
 </ul>
 </section>
 <section id="danger-ratings" class="level2">
 <h2 class="anchored" data-anchor-id="danger-ratings">Danger ratings</h2>
-<p>Each forecast gives a rating on the five-level North American Public Avalanche Danger Scale (low, moderate, considerable, high, extreme) for three elevation bands: alpine, treeline, and below treeline.</p>
+<p>Each forecast rates the danger on the five-level North American Public Avalanche Danger Scale (low, moderate, considerable, high, and extreme) for three elevation bands: alpine, treeline, and below treeline.</p>
 <ul>
-<li>The rating used is the one that applied on the day of the incident, taken from the forecast in force at noon Pacific time. Forecasts carry ratings for the next two or three days, and only the rating for the day itself is kept.</li>
-<li>The main analysis uses the <strong>alpine</strong> rating. Sensitivity analyses use the treeline rating and the highest rating across the three bands.</li>
-<li>Area-days with no forecast in force, or with a “no rating” notice (common early and late in the season), are excluded from both the numerator and the denominator.</li>
-<li>Avalanche Canada ended forecasting early in 2019/20 because of COVID-19. The last rated day that season was 30 March 2020.</li>
+<li><strong>Which forecast:</strong> for each day, the rating from the latest forecast issued before noon that day. This is normally the forecast published the afternoon before, which is what most people would read before setting out, and follows Avalanche Canada’s convention. For 79 of the 81 rated incidents, the rating came from a forecast issued the day before; for the others, from one issued the same morning or two days before.</li>
+<li><strong>Which band:</strong> the main analysis uses the <strong>alpine</strong> rating. Sensitivity analyses use the treeline rating and the highest rating across the three bands.</li>
+<li><strong>Not counted as danger days:</strong> forecasts with no rating (early season, spring, and “no rating” notices) and days missing from the archive. These are excluded from both the numerator and the denominator.</li>
+<li><strong>COVID-19:</strong> Avalanche Canada ended forecasting early in 2019/20. The last rated day that season was 30 March 2020.</li>
 </ul>
-<p>Across BC area-days, the alpine rating was low on 5.7% of days, moderate on 38.6%, considerable on 43.6%, high on 12.0%, and extreme on 0.1%.</p>
+<p>In the core window, the alpine rating was low on 7.9% of forecast-days, moderate on 40.3%, considerable on 40.9%, high on 10.8%, and extreme on 0.1%.</p>
 </section>
-<section id="incidents-pending" class="level2">
-<h2 class="anchored" data-anchor-id="incidents-pending">Incidents (<em>pending</em>)</h2>
+<section id="incidents" class="level2">
+<h2 class="anchored" data-anchor-id="incidents">Incidents</h2>
 <ul>
-<li><strong>Case definition:</strong> a fatal avalanche incident in BC recorded in Avalanche Canada’s database, with one or more deaths. Incidents and deaths are counted separately, because one incident can involve several deaths.</li>
-<li><strong>Matching:</strong> each incident is matched to the forecast area that contains its location, and to that area’s rating on the incident date.</li>
-<li><strong>Activity:</strong> as recorded (for example, snowmobiling, backcountry skiing, out-of-bounds skiing, mechanized skiing, mountaineering, and ice climbing).</li>
-<li><strong>Excluded from the danger-level analysis:</strong> incidents with no rating in force that day (outside the forecast season, or after forecasting stopped in March 2020). They are still counted in the descriptive results.</li>
-</ul>
-</section>
-<section id="statistical-analysis-pending" class="level2">
-<h2 class="anchored" data-anchor-id="statistical-analysis-pending">Statistical analysis (<em>pending</em>)</h2>
-<ul>
-<li><strong>Rates:</strong> fatal incidents per 1,000 rated area-days at each alpine danger level, with exact Poisson 95% confidence intervals.</li>
-<li><strong>Rate ratios:</strong> Poisson regression of incident counts on danger level, with the log of area-days as the offset and moderate as the reference level, adjusted for region and season. If the counts are overdispersed, a negative binomial model is used instead. Results are reported as rate ratios with 95% confidence intervals.</li>
-<li><strong>Trend:</strong> a test for trend across the ordered danger levels.</li>
-<li><strong>Activity and region:</strong> counts and proportions of deaths by activity, region, avalanche problem type, aspect, and month. These are not rates, because the number of people taking part in each activity is unknown.</li>
-<li><strong>Weekend effect:</strong> the rate ratio for fatal incidents on Saturdays and Sundays against weekdays, using calendar days in the forecast season as the denominator. A raised ratio would suggest that more people in the backcountry means more deaths, which is a clue about exposure.</li>
+<li><strong>Case definition:</strong> a fatal avalanche incident in BC recorded in Avalanche Canada’s database, with one or more deaths. Incidents and deaths are counted separately, because one incident can involve several deaths. There were 94 incidents and 120 deaths.</li>
+<li><strong>Matching:</strong> Avalanche Canada matched each incident to the forecast covering its location, and to that forecast’s rating for the incident date.</li>
+<li><strong>Unrated incidents:</strong> 13 incidents had no rating, because they happened outside a forecast region or season, or on a day missing from the archive. They are counted in the descriptive results but not in the danger-level analysis. That leaves 81 rated incidents in the main analysis.</li>
+<li><strong>Activity:</strong> as recorded by Avalanche Canada. Activities with fewer than five incidents are combined as “Other activities” in the charts.</li>
 </ul>
 </section>
-<section id="sensitivity-analyses-pending" class="level2">
-<h2 class="anchored" data-anchor-id="sensitivity-analyses-pending">Sensitivity analyses (<em>pending</em>)</h2>
+<section id="statistical-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="statistical-analysis">Statistical analysis</h2>
+<ul>
+<li><strong>Rates:</strong> fatal incidents per 1,000 forecast-days at each alpine danger level, with exact Poisson 95% confidence intervals.</li>
+<li><strong>Rate ratios:</strong> Poisson regression of incident counts on alpine danger level, with the log of forecast-days as the offset, moderate as the reference level, and season as a covariate. Results are reported as rate ratios with Wald 95% confidence intervals. Extreme was forecast on only 23 forecast-days, with no incidents, so it is reported as a rate but not modelled.</li>
+<li><strong>Overdispersion:</strong> each model was checked with the Pearson dispersion statistic, and a negative binomial model would have been used if it exceeded 1.5. It ranged from 0.66 to 1.17, so every model reported is Poisson.</li>
+<li><strong>Trend:</strong> danger level entered as a score (low 1 to high 4), adjusted for season. The rate of fatal incidents rose by a factor of 2.0 per level (95% confidence interval 1.5 to 2.6; p &lt; 0.001), and the rate of deaths by 2.3 (1.7 to 3.0).</li>
+<li><strong>Weekend effect:</strong> the rate ratio for fatal incidents on Saturdays and Sundays against weekdays, per forecast-day, adjusted for danger level and season: 1.8 (1.2 to 2.9). Statutory holidays are counted as weekdays.</li>
+<li><strong>Activity, region, aspect, avalanche type, and month:</strong> counts and proportions only. These are not rates, because the number of people taking part in each activity, or travelling in each region, is unknown.</li>
+</ul>
+</section>
+<section id="sensitivity-analyses" class="level2">
+<h2 class="anchored" data-anchor-id="sensitivity-analyses">Sensitivity analyses</h2>
+<p>Each sensitivity analysis changes one choice and refits the main model. The rate ratio for considerable against moderate ranged from 2.9 to 5.3, and for high from 3.1 to 7.2. All are shown on the <a href="./danger.html#does-it-hold-up">Danger rating</a> page.</p>
 <ol type="1">
+<li>No adjustment for season (crude).</li>
+<li>Deaths instead of incidents as the outcome.</li>
 <li>Treeline rating instead of alpine.</li>
 <li>The highest rating across the three elevation bands.</li>
-<li>The rating from the forecast issued the evening before, which is what most people would have read before setting out.</li>
-<li>Mechanized skiing excluded, since guided groups make their own hazard assessments.</li>
+<li>Heli- and cat-skiing excluded, since guided groups make their own hazard assessments.</li>
 <li>Mid-winter only (December to March).</li>
-<li>South Coast and South Coast Inland collapsed to one region-day, using the higher rating, so that the 2016/17 split does not change the number of area-days.</li>
-<li><strong>Exposure scenarios:</strong> the rate ratios recalculated under assumed changes in how many people go out at each level (for example, 30% or 50% fewer people on high days than on moderate days). These are assumptions, not data, and are shown to illustrate how much the missing denominator could matter.</li>
+<li>Every rated day, with no seasonal window.</li>
+<li>Parks Canada forecasts excluded. Little Yoho, a Parks Canada forecast, overlaps the larger Banff, Yoho and Kootenay forecast, so some days are counted twice in the main analysis.</li>
+<li>Fixed-region period only (2011/12 to 2021/22), adjusted for season and region.</li>
+<li>Daily forecast-area period only (2022/23 to 2025/26).</li>
 </ol>
+<p><strong>Exposure scenarios.</strong> The rate ratios were also recalculated under assumed changes in how many people go out at each level, by weighting the forecast-day offset. For example, if 50% fewer people went out on high days than on moderate days, the per-person rate ratio for high would double. These are assumptions, not data. They show how much the missing denominator could matter, and can be explored with the sliders on the <a href="./danger.html#the-missing-denominator-try-it-yourself">Danger rating</a> page.</p>
 </section>
 <section id="the-missing-denominator" class="level2">
 <h2 class="anchored" data-anchor-id="the-missing-denominator">The missing denominator</h2>
-<p>The number of people in avalanche terrain on a given day is not known. This analysis uses forecast area-days as the denominator, so a rate here means fatal incidents per area-day, not per person.</p>
+<p>The number of people in avalanche terrain on a given day is not known. This analysis uses forecast-days as the denominator, so a rate here means fatal incidents per forecast-day, not per person.</p>
 <p>This matters for the rate ratios:</p>
 <ul>
-<li>People change their plans with the forecast. If fewer people go out on high-danger days, the area-day rate for high danger understates the risk to each person who does go out, and the rate ratio for high against moderate is biased towards 1.</li>
-<li>If more people go out on low or moderate days (for example, on clear weekends after a storm cycle), the rates for those levels mix more exposure with lower hazard.</li>
-<li>The rate ratios therefore describe how fatal incidents are spread across danger days in the region, not the risk to an individual on a given day. The exposure scenarios above show how the ratios would change if the exposure pattern were known.</li>
+<li>People change their plans with the forecast. If fewer people go out on high-danger days, the forecast-day rate for high danger understates the risk to each person who does go out, and the rate ratio for high against moderate is biased towards 1.</li>
+<li>If more people go out on low or moderate days, for example on clear weekends, the rates for those levels mix more exposure with lower hazard.</li>
+<li>The weekend rate ratio is consistent with exposure mattering: the snowpack does not change with the day of the week, but the number of people out does.</li>
+<li>The rate ratios therefore describe how fatal incidents are spread across forecast-days, not the risk to an individual on a given day.</li>
 </ul>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
 <ul>
 <li><strong>No exposure data:</strong> see above. This is the main limitation.</li>
-<li><strong>Small numbers:</strong> fatal incidents are rare, so the confidence intervals will be wide, especially for low and extreme danger.</li>
-<li><strong>Forecast areas are large:</strong> a regional rating may not match conditions on the slope where an incident happened.</li>
-<li><strong>Areas changed over time:</strong> some areas were renamed or split, and North Rockies and Vancouver Island were added late in the study period.</li>
-<li><strong>Cross-border area:</strong> Banff, Yoho and Kootenay includes Banff, in Alberta, so its denominator is partly outside BC.</li>
-<li><strong>Ecological design:</strong> the results describe patterns across days and regions, not the decisions or risk of any individual.</li>
-<li><strong>Preliminary records:</strong> incident records may change as investigations are completed.</li>
+<li><strong>Small numbers:</strong> fatal incidents are rare, so the confidence intervals are wide, especially for low danger. Extreme danger is too rare to analyze.</li>
+<li><strong>Forecasts cover large areas:</strong> a forecast rating may not match conditions on the slope where an incident happened.</li>
+<li><strong>Forecast areas changed in 2022/23:</strong> forecast-days before and after the change are not equivalent units, which is why regional comparisons stay within each period. The rate ratios were similar in both periods.</li>
+<li><strong>Overlapping forecasts:</strong> Little Yoho overlaps Banff, Yoho and Kootenay, and the Banff, Yoho and Kootenay forecast includes Banff, in Alberta. Dropping Parks Canada forecasts did not change the conclusions.</li>
+<li><strong>Unrated incidents:</strong> 13 incidents had no rating and could not be included in the danger-level analysis. If their ratings differed systematically from the others, the rate ratios could be biased.</li>
+<li><strong>Ecological design:</strong> the results describe patterns across days and forecasts, not the decisions or risk of any individual.</li>
+<li><strong>Records may be updated:</strong> incident records can change as investigations are completed.</li>
 </ul>
+</section>
+<section id="acknowledgements" class="level2">
+<h2 class="anchored" data-anchor-id="acknowledgements">Acknowledgements</h2>
+<p>Thank you to Avalanche Canada for compiling the incident and forecast files used here and for permission to use them. Avalanche Canada did not review or endorse this analysis, and any errors are mine.</p>
 </section>
 <section id="software" class="level2">
 <h2 class="anchored" data-anchor-id="software">Software</h2>
-<p>R (dplyr, readr, httr2, jsonlite, and MASS for negative binomial models) and Quarto. The code is on <a href="https://github.com/emmabranch/bc-avalanche-deaths">GitHub</a>.</p>
+<p>R (dplyr, readr, tidyr, purrr, stringr, httr2, jsonlite, MASS, ggplot2, and plotly), Observable JS for the interactive charts, and Quarto. The code is on <a href="https://github.com/emmabranch/bc-avalanche-deaths">GitHub</a>.</p>
 
 
 </section>
