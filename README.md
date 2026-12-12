@@ -1,6 +1,6 @@
 # Danger rated: avalanche deaths in BC
 
-Who dies in avalanches in British Columbia, doing what, where, and on days of which forecast danger rating. An analysis of fatal avalanche incidents compared with the public avalanche forecast issued for the same day and region, with rate ratios by danger level, activity, and region.
+Who dies in avalanches in British Columbia, doing what, where, and on days of which forecast danger rating. An analysis of 94 fatal avalanche incidents (120 deaths) from 2011/12 to 2025/26, compared with the public avalanche forecast for the same day and place, with rates and rate ratios by danger level.
 
 **Live site:** https://emmabranch.github.io/bc-avalanche-deaths/ (not yet published) · **More projects:** [github.com/emmabranch](https://github.com/emmabranch)
 
@@ -8,35 +8,48 @@ Who dies in avalanches in British Columbia, doing what, where, and on days of wh
 
 > This is a personal project. It is not affiliated with or endorsed by Avalanche Canada.
 
-**Status:** in progress. The site skeleton is in place; the analysis is waiting on a data request to Avalanche Canada.
+**Status:** draft complete; with Avalanche Canada for review before publishing.
 
-## What it does (planned)
+## What it does
 
-- Matches each fatal avalanche incident in BC to the forecast danger rating for its region and day.
-- Calculates fatal incidents per 1,000 forecast area-days at each danger level, with rate ratios and 95% confidence intervals from Poisson or negative binomial models.
-- Describes deaths by activity (for example snowmobiling, backcountry skiing, and mountaineering), region, avalanche problem type, aspect, and season.
-- Tests for a weekend effect (rate ratio for Saturdays and Sundays against weekdays).
-- Runs sensitivity analyses: alpine versus treeline ratings, excluding mechanized skiing, the forecast issued the evening before, mid-winter only, and an assumed exposure weighting for high-danger days.
+- Uses fatal avalanche incidents in BC, each matched by Avalanche Canada to the forecast danger rating for its location and day (the forecast people would have read before setting out).
+- Calculates fatal incidents per 1,000 forecast-days at each alpine danger level, with exact Poisson 95% confidence intervals.
+- Estimates rate ratios against moderate danger with Poisson regression (forecast-days as the offset, adjusted for season), a test for trend across danger levels, and a weekend rate ratio.
+- Runs ten sensitivity analyses (elevation band, outcome, activities, months, agencies, and period) and exposure scenarios for the missing denominator, including an interactive what-if tool on the site.
+- Describes incidents by activity, season, month, forecast region, slope aspect, and avalanche type.
 - Reports aggregate results only. No names or identifying details of the people who died are used or shown.
 
 ## Data and licences
 
 | Source | Use | Licence or terms |
 |---|---|---|
-| Avalanche Canada, fatal avalanche incident database | Fatal incidents | Avalanche Canada Terms of Use (no open licence). Analysis only, pending Avalanche Canada's reply to a data request: no tables reproduced, no data redistributed, and raw files are not in this repository |
-| Avalanche Canada, avalanche forecast archive (public API) | Daily danger ratings by region and elevation band | As above |
+| Avalanche Canada, [fatal avalanche incident database](https://incidents.avalanche.ca), compiled for this project | Fatal incidents in BC, 2011/12 to 2025/26, with the forecast rating for each | Used with Avalanche Canada's permission (December 2026): aggregate results only, no identifying details, no redistribution of the raw files, and credit with links to the incident database and forecasts. The raw files are not in this repository |
+| Avalanche Canada, [forecast archive](https://avalanche.ca/forecasts), compiled for this project (includes Parks Canada forecasts) | Daily danger ratings for every forecast covering part of BC | As above |
+| Avalanche Canada public forecast API | An earlier download of the archive, kept as a check (R/01 and R/02) | As above |
 
 - **Code:** MIT licence (see [`LICENSE`](LICENSE)).
-- **Text and charts:** CC BY 4.0, credit Emma Branch. The underlying data belong to Avalanche Canada and are not covered by this licence.
+- **Text, charts, and aggregate results (`results/`):** CC BY 4.0, credit Emma Branch. The underlying data belong to Avalanche Canada and are not covered by this licence. Credit them as "Data: Avalanche Canada (avalanche.ca)".
 
 ## How to reproduce
 
-To be added once the data pipeline is written. Raw files go to `data-raw/` and cleaned files to `data/`; both are excluded from Git.
+The raw files are not public. To reproduce the analysis, request the compiled incident and forecast files from Avalanche Canada (research@avalanche.ca) and place them in `data-raw/avalanche-canada/output/`. Then, in Terminal, from the project folder:
+
+```bash
+Rscript R/03_read_avcan.R    # clean the files and build data/incidents.csv and data/forecast_days.csv
+Rscript R/04_models.R        # rates, rate ratios, trend, weekend effect, sensitivity analyses -> results/
+Rscript R/05_banner.R        # home page hero stripes -> figures/banner_stripes.png
+quarto render                # build the site into docs/
+```
+
+`R/01_forecast_archive.R` and `R/02_bc_regions.R` download and tidy the public forecast archive. They are only needed for the cross-check in `R/03`. Decisions about the data are logged in `notes/decisions.md`.
 
 ## Limitations
 
-- The number of people in avalanche terrain on a given day is not known, so rates use forecast area-days as the denominator, not person-days. Rate ratios by danger level therefore mix risk per person with differences in how many people go out.
-- Incident records are preliminary and may change as investigations are completed.
+- The number of people in avalanche terrain on a given day is not known, so rates use forecast-days, not person-days. If fewer people go out on high-danger days, the risk to each person is higher than the rate ratios show.
+- Fatal incidents are rare, so confidence intervals are wide, and extreme danger is too rare to analyze.
+- Forecast areas are large, and from 2022/23 they are drawn daily, so regional comparisons stay within each period.
+- 13 incidents had no forecast rating and are counted in descriptive results only.
+- Incident records may change as investigations are completed.
 
 ## About me
 

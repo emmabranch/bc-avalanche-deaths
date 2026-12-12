@@ -1,0 +1,13 @@
+analysis,model,dispersion,danger,events,forecast_days,ref_events,rr,lcl,ucl
+No change in exposure (main analysis),Poisson,0.83,low,4,2561,11,1.915698902316906,0.6069484075583075,6.046481444941667
+No change in exposure (main analysis),Poisson,0.83,considerable,48,13264,11,4.135890938284202,2.140282567160815,7.992212858170754
+No change in exposure (main analysis),Poisson,0.83,high,18,3496,11,5.633562028863051,2.6383925818177,12.028922970660645
+"10% fewer on considerable days, 30% fewer on high days",Poisson,0.83,low,4,2561,11,1.9156989023169075,0.6069484075583069,6.046481444941681
+"10% fewer on considerable days, 30% fewer on high days",Poisson,0.83,considerable,48,13264,11,4.59543437587134,2.378091741289796,8.880236509078628
+"10% fewer on considerable days, 30% fewer on high days",Poisson,0.83,high,18,3496,11,8.047945755518645,3.7691322597395693,17.18417567237237
+"20% fewer on considerable days, 50% fewer on high days",Poisson,0.83,low,4,2561,11,1.9156989023169075,0.6069484075583068,6.046481444941683
+"20% fewer on considerable days, 50% fewer on high days",Poisson,0.83,considerable,48,13264,11,5.1698636728552625,2.6753532089510217,9.990266072713474
+"20% fewer on considerable days, 50% fewer on high days",Poisson,0.83,high,18,3496,11,11.267124057726114,5.2767851636354,24.057845941321336
+"20% more on low days, 50% fewer on high days",Poisson,0.83,low,4,2561,11,1.5964157519307565,0.5057903396319238,5.038734537451389
+"20% more on low days, 50% fewer on high days",Poisson,0.83,considerable,48,13264,11,5.169863672855258,2.675353208951024,9.990266072713448
+"20% more on low days, 50% fewer on high days",Poisson,0.83,high,18,3496,11,11.26712405772611,5.276785163635407,24.057845941321293

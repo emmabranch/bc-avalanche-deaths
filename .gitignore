@@ -16,6 +16,9 @@ data-interim/
 data/
 *.rds
 *.csv
+# Aggregate model results (counts, rates, and rate ratios only) are published,
+# as agreed with Avalanche Canada, so they are kept in Git.
+!results/*.csv
 *.json
 *.xlsx
 *.pdf
