@@ -2,13 +2,13 @@
 
 Who dies in avalanches in British Columbia, doing what, where, and on days of which forecast danger rating. An analysis of 94 fatal avalanche incidents (120 deaths) from 2011/12 to 2025/26, compared with the public avalanche forecast for the same day and place, with rates and rate ratios by danger level.
 
-**Live site:** https://emmabranch.github.io/bc-avalanche-deaths/ (not yet published) · **More projects:** [github.com/emmabranch](https://github.com/emmabranch)
+**Live site:** https://emmabranch.github.io/bc-avalanche-deaths/ · **More projects:** [github.com/emmabranch](https://github.com/emmabranch)
 
 ![Avalanche shovel crossed with an ice axe](images/motif.svg)
 
 > This is a personal project. It is not affiliated with or endorsed by Avalanche Canada.
 
-**Status:** draft complete; with Avalanche Canada for review before publishing.
+**Status:** live. Shared with Avalanche Canada before publishing.
 
 ## What it does
 
