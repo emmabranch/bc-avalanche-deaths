@@ -31,3 +31,9 @@ Avalanche Canada's Terms of Use require written consent to reproduce its materia
 - Not counted as danger days: norating, earlyseason, spring, and missing.
 - 13 incidents have no rating (outside forecast regions or seasons, or on days missing from the archive, including six North Rockies snowmobiling incidents). They count in descriptive results only.
 - Little Yoho overlaps Banff, Yoho and Kootenay. Both are kept as published; a sensitivity analysis drops all Parks Canada forecasts.
+
+## 2026-12-11: Region map
+
+- Avalanche Canada (Research Officer) confirmed on 11 December 2026 that publishing is fine and that a map of forecast regions is fine. They sent bc_forecast_regions_2011-2022.geojson: region boundaries by boundary period, with a note that boundaries changed several times and not every change is on record.
+- R/06_region_map.R simplifies the boundaries (about 2 km) and joins them to the share of rated core-window forecast-days at considerable or higher, by region and season. Region-seasons with fewer than 30 rated days are left off the map.
+- Incident counts on the map are totals for the whole fixed-region period only, never by season, so no shape describes a single incident.

@@ -48,6 +48,7 @@ In British Columbia, who dies in avalanches, doing what, where, and on days of w
 |---|---|---|---|
 | Fatal avalanche incidents in BC, matched to the forecast for the incident's location and day | Compiled for this project by Avalanche Canada from its [fatal avalanche incident database](https://incidents.avalanche.ca) | 2011/12 to 2025/26 | Used with Avalanche Canada's permission; aggregate results only |
 | Daily danger ratings by elevation band for every forecast covering part of BC, including Parks Canada forecasts | Compiled for this project by Avalanche Canada from its [forecast archive](https://avalanche.ca/forecasts) | 2011/12 to 2025/26 | As above |
+| Forecast region boundaries, 2011/12 to 2021/22 | Sent for this project by Avalanche Canada. Boundaries changed several times and not every change is on record, so they are approximate | 2011/12 to 2021/22 | As above; used for the region map only |
 
 Avalanche Canada agreed to the use of these files in December 2026 on these terms: aggregate results only, no identifying details, no redistribution of the raw files, and credit to Avalanche Canada with links to the incident database and forecasts. The incident file has no names, narratives, or locations finer than the forecast. The site shows counts, rates, and model results only. The raw and cleaned files are not in the code repository, and no data are offered for download.
 

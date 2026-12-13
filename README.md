@@ -25,6 +25,7 @@ Who dies in avalanches in British Columbia, doing what, where, and on days of wh
 |---|---|---|
 | Avalanche Canada, [fatal avalanche incident database](https://incidents.avalanche.ca), compiled for this project | Fatal incidents in BC, 2011/12 to 2025/26, with the forecast rating for each | Used with Avalanche Canada's permission (December 2026): aggregate results only, no identifying details, no redistribution of the raw files, and credit with links to the incident database and forecasts. The raw files are not in this repository |
 | Avalanche Canada, [forecast archive](https://avalanche.ca/forecasts), compiled for this project (includes Parks Canada forecasts) | Daily danger ratings for every forecast covering part of BC | As above |
+| Avalanche Canada, forecast region boundaries 2011/12 to 2021/22 (approximate), sent for this project | Region map (`R/06_region_map.R`) | As above |
 | Avalanche Canada public forecast API | An earlier download of the archive, kept as a check (R/01 and R/02) | As above |
 
 - **Code:** MIT licence (see [`LICENSE`](LICENSE)).
@@ -38,6 +39,7 @@ The raw files are not public. To reproduce the analysis, request the compiled in
 Rscript R/03_read_avcan.R    # clean the files and build data/incidents.csv and data/forecast_days.csv
 Rscript R/04_models.R        # rates, rate ratios, trend, weekend effect, sensitivity analyses -> results/
 Rscript R/05_banner.R        # home page hero stripes -> figures/banner_stripes.png
+Rscript R/06_region_map.R    # region map boundaries and shares (needs the boundaries file in data-raw/avalanche-canada/regions/)
 quarto render                # build the site into docs/
 ```
 

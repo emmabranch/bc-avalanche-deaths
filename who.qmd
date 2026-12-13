@@ -254,6 +254,52 @@ plot_ly(br, x = ~incidents, y = ~region, type = "bar", orientation = "h",
 
 [Forecast regions as named by Avalanche Canada and Parks Canada, with minor name changes combined. `r n_fixed_missing` incidents in this period had no forecast region and are not shown. Counts are not adjusted for region size or use. `r credit_text`]{.small .text-muted}
 
+### Season by season
+
+How often each region was rated considerable or higher in the alpine, season by season. Press play or drag the slider. Hover over a region for its fatal incident total for the whole period.
+
+```{r}
+#| label: chart-region-map
+#| fig-height: 6
+# Boundaries and shares from R/06_region_map.R. Region-seasons with fewer than
+# 30 rated forecast-days (for example North Shore, rated on one day) are left
+# off, because a share from so few days means little. Incident totals are for
+# the whole fixed-region period only, never by season.
+geo <- jsonlite::fromJSON("data/region_map.geojson", simplifyVector = FALSE)
+rs  <- readr::read_csv("data/region_season_share.csv", show_col_types = FALSE) |>
+  filter(days >= 30) |>
+  arrange(season, forecast_region) |>
+  mutate(hover = paste0("<b>", forecast_region, "</b> (", season, ")<br>",
+                        round(pct_cons_plus), "% of ", days, " rated days considerable or higher<br>",
+                        incidents_total, " fatal incidents in this region, 2011/12 to 2021/22",
+                        ifelse(boundary_note != "" & !is.na(boundary_note), "<br><i>Boundary approximate</i>", "")))
+map_cols <- list(c(0, eb_col$paper), c(0.3, "#E6FF00"), c(0.55, "#FF8C1A"), c(0.8, "#A84000"), c(1, "#4A1C00"))
+plot_ly(rs, type = "choropleth", geojson = geo, featureidkey = "properties.id",
+        locations = ~id, z = ~pct_cons_plus, frame = ~season, text = ~hover,
+        hoverinfo = "text", zmin = 20, zmax = 90, colorscale = map_cols,
+        marker = list(line = list(color = eb_col$ink, width = 0.8)),
+        colorbar = list(title = list(text = "% of days<br>considerable<br>or higher", font = list(size = 11)),
+                        ticksuffix = "%", tickvals = c(20, 40, 60, 80), len = 0.6, thickness = 14,
+                        tickfont = list(family = "Space Mono, monospace", size = 10))) |>
+  # Fixed extent (BC and the southern Yukon), so the map does not jump when
+  # regions are added in later seasons. The colour scale runs from 20% to 90%,
+  # which covers almost every region-season; the few outside it take the end colours.
+  layout(geo = list(scope = "north america", projection = list(type = "mercator"),
+                    lonaxis = list(range = c(-140, -113)), lataxis = list(range = c(48, 61)),
+                    showland = TRUE, landcolor = "#E8E1D2", showocean = TRUE, oceancolor = eb_col$paper,
+                    showlakes = FALSE, showcountries = TRUE, countrycolor = eb_col$muted,
+                    showsubunits = TRUE, subunitcolor = eb_col$muted, resolution = 50,
+                    bgcolor = eb_col$paper, showframe = FALSE),
+         margin = list(l = 0, r = 0, t = 10, b = 0)) |>
+  animation_opts(frame = 900, transition = 0, redraw = TRUE) |>
+  animation_slider(currentvalue = list(prefix = "Season ", font = list(family = "Space Mono, monospace", size = 13))) |>
+  animation_button(x = 0, xanchor = "left", y = 0, yanchor = "top") |>
+  config(displayModeBar = FALSE, scrollZoom = FALSE) |>
+  eb_plotly(grid = "none")
+```
+
+[Forecast region boundaries from Avalanche Canada. Boundaries changed several times between 2011/12 and 2021/22 and not every change is on record, so they are approximate. Overlapping regions (Little Yoho inside Banff, Yoho and Kootenay) are drawn on top of each other. Regions rated on fewer than 30 days in a season are not shown. `r credit_text`]{.small .text-muted}
+
 ## The avalanches
 
 ```{r}
