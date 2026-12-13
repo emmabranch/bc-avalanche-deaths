@@ -260,7 +260,7 @@ How often each region was rated considerable or higher in the alpine, season by 
 
 ```{r}
 #| label: chart-region-map
-#| fig-height: 6
+#| fig-height: 6.8
 # Boundaries and shares from R/06_region_map.R. Region-seasons with fewer than
 # 30 rated forecast-days (for example North Shore, rated on one day) are left
 # off, because a share from so few days means little. Incident totals are for
@@ -290,10 +290,15 @@ plot_ly(rs, type = "choropleth", geojson = geo, featureidkey = "properties.id",
                     showlakes = FALSE, showcountries = TRUE, countrycolor = eb_col$muted,
                     showsubunits = TRUE, subunitcolor = eb_col$muted, resolution = 50,
                     bgcolor = eb_col$paper, showframe = FALSE),
-         margin = list(l = 0, r = 0, t = 10, b = 0)) |>
+         margin = list(l = 10, r = 10, t = 10, b = 100)) |>
   animation_opts(frame = 900, transition = 0, redraw = TRUE) |>
-  animation_slider(currentvalue = list(prefix = "Season ", font = list(family = "Space Mono, monospace", size = 13))) |>
-  animation_button(x = 0, xanchor = "left", y = 0, yanchor = "top") |>
+  # The slider and Play button sit in the bottom margin, with the slider
+  # starting to the right of the button so its first label is not clipped.
+  animation_slider(x = 0.12, len = 0.86, y = 0, yanchor = "top", pad = list(t = 30, b = 10),
+                   currentvalue = list(prefix = "Season ", xanchor = "right",
+                                       font = list(family = "Space Mono, monospace", size = 13)),
+                   font = list(family = "Space Mono, monospace", size = 10)) |>
+  animation_button(x = 0, xanchor = "left", y = 0, yanchor = "top", pad = list(t = 45, r = 10)) |>
   config(displayModeBar = FALSE, scrollZoom = FALSE) |>
   eb_plotly(grid = "none")
 ```
